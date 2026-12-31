@@ -1,9 +1,499 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Sales Tracker – TEST connection</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#0e1018;color:#f5f3ff;font:16px system-ui,sans-serif}main{max-width:540px;width:100%;border:1px solid #454052;border-radius:20px;background:#171925;padding:32px}h1{margin:0 0 12px;font-size:26px}p{color:#b9b5c9;line-height:1.5;margin:0 0 20px}button{width:100%;padding:12px;border:0;border-radius:8px;background:#9666db;color:white;font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.6;cursor:wait}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;margin:16px 0 0}.success{color:#7de4ac}.failure{color:#ffabab}</style></head><body><main><h1>Sales Tracker</h1><p>TEST connection check. No login or transaction data is available in this stage.</p><button id="run" type="button">Test connection</button><pre id="result" role="status" aria-live="polite">Not tested</pre></main><script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yqKw58GQVbdeAIhPWxg2ClbRpA50uvkyfXD4qaa7NYw='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Sales Tracker – TEST</title><style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #e8f5f3, #f5f7fa);
+      font: 16px system-ui, sans-serif;
+      color: #17343b;
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border: 1px solid #dce8e8;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px #163b4514;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #087e83;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 20px 0 4px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 24px 0 8px;
+    }
+
+    p {
+      color: #52666c;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      margin: 20px 0 8px;
+    }
+
+    input:not([type="checkbox"]) {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #b9cdcf;
+      border-radius: 10px;
+      font: inherit;
+      min-height: 48px;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #61bfc2;
+      outline-offset: 2px;
+    }
+
+    .password {
+      position: relative;
+    }
+
+    .password input {
+      padding-right: 72px;
+    }
+
+    .toggle {
+      position: absolute;
+      right: 8px;
+      top: 5px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: #087078;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 18px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .remember input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #087e83;
+      cursor: pointer;
+    }
+
+    .remember-note {
+      font-size: 12px;
+      color: #697b80;
+      margin: 7px 0 0 27px;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #087e83;
+      color: white;
+      font: 600 16px system-ui;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .reset {
+      display: block;
+      margin: 16px auto 0;
+      border: 0;
+      background: none;
+      color: #087078;
+      font: inherit;
+    }
+
+    .reset:disabled {
+      color: #697b80;
+    }
+
+    .notice {
+      font-size: 13px;
+      background: #edf6f5;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .notice.success {
+      background: #e8f7ed;
+      color: #21653b;
+    }
+
+    .notice.error {
+      background: #fcebec;
+      color: #a12632;
+    }
+
+    .employee-details {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid #dce8e8;
+      border-radius: 12px;
+      background: #f7faf9;
+    }
+
+    .detail {
+      margin-bottom: 14px;
+    }
+
+    .detail:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 12px;
+      color: #697b80;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      font-size: 12px;
+      text-align: center;
+      margin-top: 24px;
+      color: #52666c;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#20334a;font:15px system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce6ef;padding:18px max(20px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:19px;white-space:nowrap}.brand span{color:#237ba9}.tag{font-size:12px;background:#e7f4fc;color:#236488;padding:7px 12px;border-radius:20px;white-space:nowrap}main{max-width:1080px;margin:26px auto;padding:0 20px}h1{font-size:29px;margin:0 0 5px}p{color:#617387;margin:0 0 20px}.panel{background:white;border:1px solid #dce6ef;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 4px 18px #18334a08}h2{font-size:17px;margin:0 0 19px;display:flex;align-items:center;gap:10px}h2 span{background:#e8f3fa;color:#237ba9;border-radius:8px;padding:6px 9px;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.wide{grid-column:1/-1}label,.label{display:block;font-weight:650;font-size:13px;margin-bottom:7px}input,select{width:100%;min-height:46px;border:1px solid #cbd8e3;border-radius:9px;background:#fff;padding:10px 12px;font:inherit;color:inherit}input[readonly]{background:#f2f6fa;color:#607489}input:focus,select:focus{outline:2px solid #68b5dc;outline-offset:1px}.choices{display:flex;gap:8px}.choices label{flex:1;margin:0;position:relative}.choices input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.choices span{display:block;text-align:center;padding:12px;border:1px solid #cbd8e3;border-radius:9px;cursor:pointer}.choices input:checked+span{background:#e5f3fc;border-color:#2585b5;color:#145b82}.choices input:focus-visible+span{outline:2px solid #2585b5}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.split .panel{margin:0}.muted{font-size:12px;color:#718196;font-weight:400}.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0}.submit{background:#1779a9;color:white;border:0;border-radius:10px;padding:14px 32px;font:inherit;font-weight:700;cursor:pointer}.submit:disabled{background:#a6b7c5;cursor:not-allowed}#msg{font-size:13px;color:#287350}[hidden]{display:none!important}@media(max-width:760px){.split{grid-template-columns:1fr}.panel{padding:16px}main{padding:0 12px;margin:18px auto}.grid{gap:12px}h1{font-size:24px}}@media(max-width:350px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.brand{font-size:15px}}
+
+body{min-height:100vh;background:radial-gradient(ellipse at 8% 5%,#c7e8fa 0,transparent 55%),radial-gradient(ellipse at 95% 90%,#c3e9df 0,transparent 55%),linear-gradient(135deg,#e8f3fb,#e1f4ef);color:#19384a}header{background:#f8fcfbe8;border-bottom:1px solid #b8d9e1}.brand{color:#164c60;letter-spacing:.3px}.tag{background:#d9eeeb;color:#235c58}main{max-width:1080px}.panel{border-radius:20px;box-shadow:0 8px 24px #254b6010;border:1px solid var(--edge);background:linear-gradient(145deg,var(--tint),var(--light));border-top:4px solid var(--accent)}.details{--tint:#dceefc;--light:#f2f9ff;--edge:#b7d7ed;--accent:#3988bb;--ink:#205c85}.sale{--tint:#d6f2ea;--light:#f0fbf7;--edge:#a9dace;--accent:#278e83;--ink:#17675f}.trial{--tint:#e9e1f8;--light:#faf6ff;--edge:#d1c2ec;--accent:#8966bd;--ink:#624295}h2{color:var(--ink);font-size:19px}h2 .required{background:none;padding:0;font-size:inherit}.required{color:#c5233b;font-weight:800}input,select{border-color:var(--edge);background:#ffffffed}input[readonly]{background:#eaf3f8}.choices span{background:#ffffffa8;border-color:var(--edge);font-size:15px}.choices input:checked+span{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 3px 8px #19384a15}.choices input:focus-visible+span,input:focus,select:focus{outline:2px solid var(--accent)}.submit{background:linear-gradient(110deg,#087d6d,#12675e);box-shadow:0 5px 15px #146b6330}.submit:disabled{background:#a3b8bd;box-shadow:none}.footer{padding:12px 0}.muted{color:#506775}.split{align-items:start}
+body{background:radial-gradient(ellipse at 80% 0%,#e1e9f7,transparent 50%),#f4f6fa;color:#17243a;font-family:Inter,system-ui,sans-serif}header{background:#fff;border-bottom:1px solid #e3e8f0;padding-block:20px}.brand{color:#142c53;font-size:22px;letter-spacing:-.7px}.tag{background:#edf2fa;color:#526783}.nav{display:flex;align-items:center;gap:12px}main{max-width:1000px;margin:40px auto}h1{font-size:32px;letter-spacing:-1.1px;margin:12px 0 24px}.panel{--edge:#dce3ee;--accent:#255cce;--ink:#17243a;background:#fff;border:1px solid #e1e6ef;border-radius:16px;box-shadow:0 8px 30px #17243a08;padding:26px}h2{font-size:18px;letter-spacing:-.3px}input,select{background:#fff;border:1px solid #d5dce8;border-radius:10px;min-height:48px}input[readonly]{background:#f3f5f9}.choices span{background:#f8faff;border-color:#dce3ee}.choices input:checked+span{background:#eaf0ff;color:#194bb7;border-color:#3265d7;box-shadow:none}.footer{flex-direction:column;justify-content:center;text-align:center;gap:14px}.submit{background:#245cda;box-shadow:0 8px 20px #245cda30;border-radius:12px;min-height:56px;width:min(100%,360px);font-size:17px}.submit:disabled{background:#b4c5e6;color:#fff}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#4265a2}.homegrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}.tile{position:relative;text-align:left;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #e0e6f0;border-radius:20px;padding:30px;min-height:210px;box-shadow:0 12px 32px #233e6810;color:#17243a;cursor:pointer;font:inherit}.tile:hover{border-color:#245cda;transform:translateY(-2px)}.tile strong{font-size:23px;letter-spacing:-.5px}.tile small{color:#64748b;font-size:14px}.tileicon{background:#eaf0ff;color:#245cda;border-radius:14px;width:52px;height:52px;display:grid;place-items:center;font-size:28px}.arrow{position:absolute;right:24px;bottom:24px;color:#245cda;font-size:25px}.back{border:0;background:transparent;color:#245cda;font:inherit;font-weight:650;cursor:pointer;padding:8px 0}.record{padding:16px 0;border-bottom:1px solid #e3e8f0;display:grid;gap:7px;font-size:14px}.record:last-child{border:0}@media(max-width:650px){main{margin:24px auto}.homegrid{grid-template-columns:1fr}.tile{min-height:170px;padding:22px}.panel{padding:18px}.tag{font-size:10px}.brand{font-size:18px}h1{font-size:27px}}body{background:#f1f5f5;color:#142d38}header{background:#10333d;color:white;border:0;padding:20px max(20px,calc((100% - 1000px)/2))}.brand{color:white}.tag{background:#ffffff20;color:white}header .back{color:white}.eyebrow{color:#087d78}.homegrid{grid-template-columns:repeat(3,1fr)}.tile{border:1px solid #d7e4e5;border-radius:24px;min-height:230px;box-shadow:0 12px 36px #12333d0c}.tileicon{background:#dff2ef;color:#087d78}.tile:hover{border-color:#087d78}.arrow,.back{color:#08736d}.back{min-height:44px;font-size:16px;font-weight:750}.submit{background:#08736d;box-shadow:0 8px 20px #08736d25}.panel{border-radius:22px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.metric{background:white;border:1px solid #d7e4e5;border-radius:20px;padding:20px;box-shadow:0 8px 24px #12333d09}.metric h3{margin:0;color:#08736d;font-size:14px}.metric strong{display:block;font-size:42px;margin:8px 0 14px;letter-spacing:-2px}.metricline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #e4eded;font-size:13px}.record{padding:18px;border:1px solid #d7e4e5;border-radius:14px;margin-bottom:12px}.record:last-child{border:1px solid #d7e4e5}.record .back{align-self:start;text-align:left}#period{margin-top:-12px}@media(max-width:700px){.homegrid,.metrics{grid-template-columns:1fr}.tile{min-height:150px}.metric{padding:18px}}
+:root{color-scheme:dark;--ink:#f5f4fa;--muted:#a7a9bc;--line:#303343;--surface:#171925;--accent:#b9a5ff}
+body{background:radial-gradient(ellipse at 85% 0%,#29213f 0%,transparent 45%),#0c0e16;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+header{background:#11131e;border-bottom:1px solid var(--line);padding:22px max(22px,calc((100% - 1040px)/2));color:var(--ink)}
+.brand{font-size:19px;letter-spacing:-.5px;display:flex;align-items:center;gap:12px}.brand:before{content:'';width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,#d4c7ff,#8264df);box-shadow:0 0 24px #9c7cff44}
+.tag{background:#242137;color:#c8baff;border:1px solid #423858;font-size:10px;letter-spacing:.8px}
+main{max-width:1080px;margin:48px auto;padding:0 24px 40px}h1{font-size:clamp(28px,5vw,48px);font-weight:650;letter-spacing:-1.8px;line-height:1.13;margin:12px 0 22px}h2{color:var(--ink);font-weight:650}p,.muted,small{color:var(--muted)}
+.eyebrow{color:#c0aaff;font-size:11px;font-weight:700;letter-spacing:2.6px}
+.homegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.tile{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;min-height:285px;padding:26px;border:1px solid #3c3652;border-radius:25px;background:linear-gradient(145deg,#28223d,#171925 75%);color:var(--ink);box-shadow:0 20px 45px #0004;transition:transform .2s,border-color .2s}
+.tile:nth-child(2){background:linear-gradient(145deg,#202b40,#171925 75%);border-color:#36445e;--tileaccent:#a9c7ff}
+.tile:nth-child(3){background:linear-gradient(145deg,#35283b,#171925 75%);border-color:#51405a;--tileaccent:#efb8df}
+.tile:first-child{--tileaccent:#c6b2ff}
+.tile:before{content:'';position:absolute;width:200px;height:200px;right:-75px;top:-75px;border:1px solid #ffffff13;border-radius:50%;box-shadow:0 0 0 24px #ffffff06,0 0 0 48px #ffffff04;z-index:-1}
+.tile:hover{transform:translateY(-4px);border-color:var(--tileaccent)}.tile:active{transform:scale(.98)}
+.tileicon{width:60px;height:60px;border-radius:19px;background:#ffffff0c;border:1px solid #ffffff20;color:var(--tileaccent);display:grid;place-items:center;margin:0 0 27px}.tileicon svg{width:30px;height:30px}
+.tile strong{font-size:23px;letter-spacing:-.7px;color:var(--ink);font-weight:650}.tile small{font-size:13px;line-height:1.6;color:#b9b9ca;margin:7px 0 48px}
+.tile .arrow{position:absolute;right:23px;bottom:22px;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--tileaccent);color:#171322;box-shadow:0 5px 22px #0004}.arrow svg{width:30px;height:30px}
+.panel,.metric,.record{background:#171925;border:1px solid var(--line);box-shadow:0 10px 32px #0002;border-radius:22px;color:var(--ink)}.panel{padding:24px}
+label{color:#e0dfeb}input,select{background:#10121c;color:var(--ink);border:1px solid #414459;border-radius:12px;min-height:48px;font-size:16px}input[readonly]{background:#202230;color:#a7a9bc}input::placeholder{color:#85889d}input:focus,select:focus{outline:2px solid #a88af7;outline-offset:1px}
+.choices label span{background:#10121c;color:#d9d8e6;border:1px solid #414459}.choices input:checked+span{background:#30264b;color:#e3d7ff;border-color:#b9a5ff}
+.back,header .back{color:#cbbaff;background:transparent;border:0;font-size:17px;min-height:44px;font-weight:650}.submit{background:#c6b2ff;color:#171322;border:0;border-radius:13px;min-height:48px;font-weight:750;box-shadow:0 8px 25px #a78bfa22}.submit:disabled{background:#303142;color:#a3a4b5;opacity:1}
+.metric h3{color:#c6b2ff;font-size:13px;letter-spacing:.8px;text-transform:uppercase}.metric strong{font-size:54px;color:#f5f4fa;font-weight:650}.metricline{border-color:#303343;color:#c7c8d7}.metricline b{color:#fff}.metric:nth-child(2) h3{color:#a9c7ff}.metric:nth-child(3) h3{color:#efb8df}
+.required{color:#f0a6b8}#msg{color:#b9a5ff}.record:last-child{border-color:var(--line)}.footer{color:var(--muted)}button:focus-visible{outline:2px solid #d4c7ff;outline-offset:4px}
+@media(max-width:700px){main{margin:28px auto;padding:0 18px 30px}.homegrid{grid-template-columns:1fr;gap:13px;margin-top:25px}.tile{min-height:155px;padding:20px 78px 20px 20px}.tileicon{width:44px;height:44px;border-radius:13px;margin:0 0 12px}.tileicon svg{width:24px;height:24px}.tile strong{font-size:21px}.tile small{margin:5px 0 0}.tile .arrow{right:17px;bottom:20px;width:48px;height:48px}.metrics{grid-template-columns:1fr}.panel{padding:18px}.brand{font-size:15px}.tag{display:none}header{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* V7: theme and contrast overrides; original layout retained. */
+:root{--field:#10121c;--fieldline:#62657b;--label:#e0dfeb;--subtle:#b9bbcf;--header:#11131e;--focus:#c6b2ff}
+.panel{--ink:#f5f4fa;--accent:#c6b2ff;--edge:#62657b}
+h2,.panel h2{color:var(--ink)} .metric h3{text-transform:none}.metricline b{color:var(--ink)}
+label,.label{color:var(--label)} input,select{background:var(--field);color:var(--ink);border-color:var(--fieldline)} select option{background:var(--field);color:var(--ink)} input::placeholder{color:var(--subtle);opacity:1} input[type=date]::-webkit-datetime-edit{color:var(--ink)} input[type=date]::-webkit-calendar-picker-indicator{opacity:1} input[readonly]{color:var(--subtle)} #siteMetrics{color:var(--muted)}
+.tile:first-child{--tileaccent:#d6d9e5;background:linear-gradient(145deg,#414654,#20232e 75%);border-color:#73798b}.tile:nth-child(2){background:linear-gradient(145deg,#29486d,#19283e 75%);border-color:#597da8}.tile:nth-child(3){background:linear-gradient(145deg,#653b57,#302338 75%);border-color:#a56d94}.tile small{color:#e0dfea}
+.home-arrow{font-size:30px;line-height:1;vertical-align:middle;margin-right:5px}.home-label{text-decoration:underline;text-underline-offset:4px}.theme-toggle{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#242137;color:#e0d5ff;border:1px solid #665783;cursor:pointer;flex-shrink:0}.theme-toggle svg{width:23px;height:23px}.theme-toggle .moon{display:none}
+:root[data-theme=light]{color-scheme:light;--ink:#20243a;--muted:#50576d;--line:#c9cedc;--surface:#fff;--field:#fff;--fieldline:#929bb0;--label:#30364c;--subtle:#555e75;--header:#fff;--focus:#6846b7}
+[data-theme=light] body{background:radial-gradient(ellipse at 85% 0%,#e6def9,transparent 48%),#f3f4f9;color:var(--ink)}[data-theme=light] header{background:var(--header);color:var(--ink)}[data-theme=light] .brand{color:var(--ink)}[data-theme=light] .tag{background:#eee8fa;color:#573a91;border-color:#c7b6e7}[data-theme=light] .eyebrow{color:#6343a2}
+[data-theme=light] .panel,[data-theme=light] .metric,[data-theme=light] .record{background:var(--surface);color:var(--ink);box-shadow:0 10px 32px #25284a0c}[data-theme=light] .panel{--ink:#20243a;--accent:#6846b7;--edge:#929bb0}[data-theme=light] input[readonly]{background:#eef0f6;color:var(--subtle)}[data-theme=light] .choices label span{background:#f5f6fa;color:var(--ink);border-color:var(--fieldline)}[data-theme=light] .choices input:checked+span{background:#e9dffb;color:#4c2c87;border-color:#7856b9}
+[data-theme=light] .back,[data-theme=light] header .back{color:#573a91}[data-theme=light] .submit{background:#6242a6;color:#fff}[data-theme=light] .submit:disabled{background:#e0e1e9;color:#555e75}[data-theme=light] .required{color:#a51f49}[data-theme=light] #msg{color:#573a91}[data-theme=light] .metric strong{color:var(--ink)}[data-theme=light] .metricline{color:var(--ink);border-color:var(--line)}[data-theme=light] .metric h3{color:#573a91}[data-theme=light] .metric:nth-child(2) h3{color:#24538a}[data-theme=light] .metric:nth-child(3) h3{color:#8a365f}
+[data-theme=light] .tile:first-child{--tileaccent:#505a70;background:linear-gradient(145deg,#dce0e9,#f7f8fc 75%);border-color:#9da7bb}[data-theme=light] .tile:nth-child(2){--tileaccent:#285b96;background:linear-gradient(145deg,#c7def9,#eff6ff 75%);border-color:#83a9d5}[data-theme=light] .tile:nth-child(3){--tileaccent:#903d68;background:linear-gradient(145deg,#f2cde2,#fff3f9 75%);border-color:#ca8eb0}[data-theme=light] .tile small{color:#41495e}[data-theme=light] .tileicon{background:#ffffff80;border-color:#0002}[data-theme=light] .tile .arrow{color:#fff}[data-theme=light] .tile:before{border-color:#0001;box-shadow:0 0 0 24px #00000004,0 0 0 48px #00000003}[data-theme=light] .theme-toggle{background:#eee8fa;color:#573a91;border-color:#a995cd}[data-theme=light] .theme-toggle .sun{display:none}[data-theme=light] .theme-toggle .moon{display:block}button:focus-visible,input:focus,select:focus{outline-color:var(--focus)}
+@media(max-width:350px){header{gap:6px;padding-inline:10px}.brand{gap:5px;font-size:13px}.brand:before{width:20px;height:20px}.nav{gap:5px}header .back{font-size:14px}}
+
+body{display:block;padding:0}main{width:auto;max-width:1080px;background:none;border:0;box-shadow:none;border-radius:0;padding:0 24px 40px;margin:48px auto}main.login-mode{max-width:468px;margin:40px auto}main.login-mode .login-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 45px #0002} .logo{background:linear-gradient(135deg,#d4c7ff,#8264df);color:#171322} .login-card h1{font-size:30px;margin:20px 0 8px} .login-card p,.remember-note,.footer{color:var(--muted)} input:not([type=checkbox]){border-color:var(--fieldline);background:var(--field);color:var(--ink)} .toggle,.reset{color:var(--focus)} .reset:disabled{color:var(--muted)} .submit{width:100%;margin-top:24px} .notice{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:12px} .notice.success{background:#e8f7ed;color:#21653b}.notice.error{background:#fcebec;color:#a12632} .tile:disabled{opacity:1;cursor:default;transform:none} .tile:disabled:hover{transform:none} .account-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.account-actions .submit{width:auto;margin:0;padding:12px 20px}.employee-details{background:var(--surface);border-color:var(--line)}.detail-label{color:var(--muted)}.stage-note{margin-top:20px;color:var(--muted);font-size:13px} @media(max-width:700px){main,main.login-mode{margin:24px auto;padding:0 18px 30px}.login-card{padding:24px!important}}
+
+body > header{width:100%;max-width:none;display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,calc((100% - 1032px)/2));gap:12px}
+body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+ .header-account-actions{display:flex;align-items:center;gap:10px}
+.header-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #876eb4;border-radius:10px;background:#4b386f;color:#f7f3ff;font:inherit;font-size:15px;font-weight:650;white-space:nowrap;cursor:pointer;text-decoration:none}
+.header-action:hover:not(:disabled){background:#614a8c;border-color:#b397e8}
+.header-action:disabled{opacity:.6;cursor:wait}
+[data-theme=light] .header-action{background:#e8dff8;border-color:#b9a7df;color:#4c327d}
+[data-theme=light] .header-action:hover:not(:disabled){background:#dbcef3;border-color:#9278c4}
+@media(max-width:600px){body > header{padding:12px 16px;flex-wrap:wrap}body > header .nav{gap:8px}.header-account-actions{gap:8px}.header-action{font-size:13px;padding:8px 11px}}
+@media(max-width:350px){body > header{padding-inline:10px}.header-account-actions{gap:6px}}
+
+
+#diagnostics{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}#diagnosticResult{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui}#runDiagnostics{padding:10px;border:1px solid var(--fieldline);border-radius:10px;background:var(--field);color:var(--ink);cursor:pointer}.tile:disabled:hover{border-color:inherit}.stage-note{margin-block:20px}.remember input{min-height:0}.reset{cursor:pointer}.notice{margin-top:18px}
+</style></head><body>
+
+<header><div class="brand" id="portalBrand">Sales Tracker</div><div class="nav"><button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button><div id="headerAccountActions" class="header-account-actions" hidden><button class="header-action" id="changePasswordButton" type="button">Change Password</button><button class="header-action signout" id="signOutButton" type="button">Sign out</button></div></div></header><main class="login-mode"><div class="login-card" id="loginCard">
+
+  <div class="logo" aria-hidden="true">ST</div>
+
+  <h1>Sales Tracker</h1>
+
+  <p id="subtitle">
+    Sign in to your account
+  </p>
+
+  <form id="loginForm" method="post" autocomplete="on">
+
+    <label for="identifier">Email or Username</label>
+
+    <input
+      id="identifier"
+      name="username"
+      type="text"
+      autocomplete="username"
+      autocapitalize="none"
+      spellcheck="false"
+      placeholder="Enter your email or username" maxlength="254"
+      required
+    >
+
+    <label for="password">Password</label>
+
+    <div class="password">
+
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Enter your password" maxlength="256"
+        required
+      >
+
+      <button
+        class="toggle"
+        id="toggle"
+        type="button"
+        aria-pressed="false"
+      >
+        Show
+      </button>
+
+    </div>
+
+    <label class="remember" for="rememberMe">
+
+      <input
+        id="rememberMe"
+        name="rememberMe"
+        type="checkbox"
+      >
+
+      Remember me
+
+    </label>
+
+    <p class="remember-note">
+      Remember your username on this device.
+      Your browser may remember your password.
+    </p>
+
+    <button
+      class="submit"
+      id="signInButton"
+      type="button"
+    >
+      Sign in
+    </button>
+
+    <button
+      class="reset"
+      id="forgotPasswordButton"
+      type="button"
+    >
+      Forgot password?
+    </button>
+
+  </form>
+
+  </div><section id="employeePanel" hidden><div id="employeeHome"><h1>Welcome <span id="welcomeName"></span></h1><div class="homegrid"><button class="tile" type="button" id="newTransactionButton" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><strong>New Transaction</strong><small>Record your daily transactions</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Transaction Log</strong><small>Review and edit your previous transactions.</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-4M12 15V7M17 15V4"/></svg></span><strong>My Dashboard</strong><small>Review your performance</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div><p class="stage-note">Transaction tools will become available in the next TEST stages.</p><details><summary>Account details</summary>
+
+    
+
+    <div class="employee-details">
+
+      <div class="detail">
+        <span class="detail-label">Employee Name</span>
+        <span class="detail-value" id="employeeName"></span>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">BR ID</span>
+        <span class="detail-value" id="employeeId"></span>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Username</span>
+        <span class="detail-value" id="employeeUsername"></span>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Email</span>
+        <span class="detail-value" id="employeeEmail"></span>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Region</span>
+        <span class="detail-value" id="employeeRegion"></span>
+      </div>
+
+    </div>
+
+
+
+    </details></div></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><script>
 'use strict';
-const endpoint="https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec";
-const button=document.getElementById('run'),out=document.getElementById('result');
-async function request(body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}
-function envelope(r){return r&&r.transport===1&&r.environment==='TEST'}
-button.addEventListener('click',async()=>{button.disabled=true;out.className='';out.textContent='Testing…';const lines=[];const tests=[['POST ping / CORS and redirect',JSON.stringify({version:1,action:'ping',args:[]}),r=>envelope(r)&&r.action==='ping'&&r.error===false&&r.result&&r.result.ok===true&&r.result.connection==='TEST verified'&&r.result.authEnabled===false],['Unapproved action rejected',JSON.stringify({version:1,action:'loginEmployee',args:[]}),r=>envelope(r)&&r.error===true&&r.result===null],['Malformed JSON rejected','{invalid',r=>envelope(r)&&r.error===true&&r.result===null]];let passed=0;for(const [label,body,validate] of tests){try{const r=await request(body);if(!validate(r))throw new Error('Unexpected response');lines.push('PASS — '+label);passed++}catch(e){lines.push('FAIL — '+label+': '+e.message)}out.textContent=lines.join('\n')}out.textContent+='\n\n'+passed+'/'+tests.length+' passed';out.className=passed===tests.length?'success':'failure';button.disabled=false});
+const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
+const $=id=>document.getElementById(id);
+const form=$('loginForm'), identifier=$('identifier'), password=$('password'), remember=$('rememberMe'), signIn=$('signInButton'), forgot=$('forgotPasswordButton'), toggle=$('toggle'), signOut=$('signOutButton'), change=$('changePasswordButton');
+const rememberedKey='SALES_TRACKER_TEST_REMEMBER_V10', themeKey='employeeDashboardTheme';
+let token=null, expiresAt=0, checking=false, busy=false, signingOut=false, logoutPending=false, timer=null;
+const fields={employeeName:'brName',employeeId:'brId',employeeUsername:'username',employeeEmail:'email',employeeRegion:'region'};
+function notice(message,type){const el=$('notice');el.hidden=!message;el.className='notice'+(type?' '+type:'');el.textContent=message||'';}
+function theme(value){document.documentElement.dataset.theme=value;const light=value==='light';$('themeToggle').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');$('themeToggle').title=$('themeToggle').getAttribute('aria-label');}
+try{theme(localStorage.getItem(themeKey)==='light'?'light':'dark')}catch(e){theme('dark')}
+$('themeToggle').addEventListener('click',()=>{const value=document.documentElement.dataset.theme==='light'?'dark':'light';theme(value);try{localStorage.setItem(themeKey,value)}catch(e){}});
+function loadRemembered(){try{const value=localStorage.getItem(rememberedKey)||'';identifier.value=value;remember.checked=!!value}catch(e){identifier.value='';remember.checked=false}}
+function removeRemembered(){try{localStorage.removeItem(rememberedKey)}catch(e){}}
+remember.addEventListener('change',()=>{if(!remember.checked)removeRemembered()});
+function concealPassword(){password.type='password';toggle.textContent='Show';toggle.setAttribute('aria-pressed','false')}
+toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?'Hide':'Show';toggle.setAttribute('aria-pressed',String(visible))});
+function setBusy(value){busy=value;signIn.disabled=value;forgot.disabled=value;identifier.readOnly=value;password.readOnly=value;remember.disabled=value;signIn.textContent=value?'Please wait…':'Sign in'}
+async function rpc(action,args,version=2){
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({version,action,args}),mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+  if(!res.ok)throw Error('Connection unavailable.');
+  const data=await res.json();
+  if(!data||data.transport!==version||data.environment!=='TEST')throw Error('Invalid response.');
+  return data;
+ }finally{clearTimeout(timeout)}
+}
+async function call(action,args){
+ const data=await rpc(action,args);if(data.error!==false||data.action!==action||!data.result||typeof data.result!=='object')throw Error('Unable to complete request.');
+ return data.result;
+}
+function validUser(user){return !!(user&&Object.values(fields).every(field=>typeof user[field]==='string'&&user[field].trim())&&user.brId==='HAI-TEST-001'&&user.region==='Hail')}
+function validSession(result){return !!(result&&result.success===true&&validUser(result.user)&&Number.isFinite(result.expiresAt)&&result.expiresAt>Date.now())}
+function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+function startTimer(){stopTimer();timer=setInterval(checkSession,60000)}
+function showHome(user){$('loginCard').hidden=true;$('employeePanel').hidden=false;$('headerAccountActions').hidden=false;document.querySelector('main').classList.remove('login-mode');$('portalBrand').textContent='Transaction Tracker';$('welcomeName').textContent=user.brName;for(const [id,key] of Object.entries(fields))$(id).textContent=user[key]}
+function clearIdentity(){for(const id of Object.keys(fields))$(id).textContent='';$('welcomeName').textContent=''}
+function showLogin(message,type){stopTimer();token=null;expiresAt=0;checking=false;signingOut=false;logoutPending=false;clearIdentity();$('employeePanel').hidden=true;$('loginCard').hidden=false;$('headerAccountActions').hidden=true;document.querySelector('main').classList.add('login-mode');$('portalBrand').textContent='Sales Tracker';form.reset();concealPassword();setBusy(false);change.disabled=false;signOut.disabled=false;signOut.textContent='Sign out';loadRemembered();notice(message,type)}
+form.addEventListener('submit',event=>event.preventDefault());
+signIn.addEventListener('click',async event=>{
+ if(!event.isTrusted||busy||token||!form.reportValidity())return;
+ const entered=identifier.value.trim(), enteredPassword=password.value, save=remember.checked;
+ if(!entered||!enteredPassword)return;
+ setBusy(true);concealPassword();notice('Signing in…');password.value='';
+ try{
+  const result=await call('login',[entered,enteredPassword]);
+  if(!validSession(result)||typeof result.sessionToken!=='string'||!/^[a-f0-9]{64}$/.test(result.sessionToken)){
+   notice('Unable to sign in. Please check your email or username and password, or try again later.','error');return;
+  }
+  token=result.sessionToken;expiresAt=result.expiresAt;
+  try{if(save)localStorage.setItem(rememberedKey,entered);else localStorage.removeItem(rememberedKey)}catch(e){}
+  showHome(result.user);startTimer();notice('Sign-in successful.','success');
+ }catch(e){notice('Unable to connect. Please try again.','error')}finally{password.value='';setBusy(false)}
+});
+async function checkSession(){
+ if(!token||checking||signingOut||logoutPending)return;
+ if(Date.now()>=expiresAt){showLogin('Your session has ended. Please sign in again.','error');return}
+ const current=token;checking=true;
+ try{
+  const result=await call('session',[current]);
+  if(token!==current||signingOut)return;
+  if(result.code==='TEMPORARY_UNAVAILABLE')throw Error('Temporary unavailable.');
+  if(!validSession(result)){showLogin('Your session has ended. Please sign in again.','error');return;}
+  expiresAt=result.expiresAt;const wasHidden=$('employeePanel').hidden;showHome(result.user);if(wasHidden)notice('Session verified.','success');
+ }catch(e){if(token===current&&!signingOut){clearIdentity();$('employeePanel').hidden=true;notice('Unable to verify your session. Reconnecting…','error')}}finally{if(token===current)checking=false}
+}
+forgot.addEventListener('click',async event=>{
+ if(!event.isTrusted||token||busy)return;
+ const value=identifier.value.trim();if(!value||value.length>254){notice('Please enter your email or username first.','error');identifier.focus();return}
+ setBusy(true);notice('Requesting reset link…');
+ try{const result=await call('forgotPassword',[value]);notice(result.ok?'If an eligible account matches, a password reset link will be sent to its registered email. Please check your inbox and spam folder.':'Unable to complete the request. Please try again later.',result.ok?'success':'error')}catch(e){notice('Unable to connect. Please try again later.','error')}finally{setBusy(false)}
+});
+change.addEventListener('click',async event=>{
+ if(!event.isTrusted||!token||signingOut||change.disabled)return;
+ const current=token;change.disabled=true;notice('Requesting reset link…');
+ try{const result=await call('changePassword',[current]);if(token===current&&!signingOut)notice(result.ok?'Password reset link sent. Check your registered email.':(result.message==='Please wait before requesting another email.'?result.message:'Unable to send the link. Please try again later.'),result.ok?'success':'error')}catch(e){if(token===current&&!signingOut)notice('Unable to send the link. Please try again later.','error')}finally{if(token===current)change.disabled=false}
+});
+signOut.addEventListener('click',async event=>{
+ if(!event.isTrusted||signingOut)return;
+ if(!token){showLogin();return}
+ const current=token;signingOut=true;logoutPending=true;stopTimer();signOut.disabled=true;change.disabled=true;signOut.textContent='Signing out…';
+ try{const result=await call('logout',[current]);if(!result.success)throw Error('Logout failed.');showLogin('You have been signed out.','success')
+  // Verify a revoked token as a test-only action; never retain it in browser storage.
+  if(testMode){try{const revoked=await call('session',[current]);$('diagnosticResult').textContent+='\n'+(revoked.success===false&&revoked.code==='AUTH_REQUIRED'?'PASS — Revoked session rejected':'FAIL — Revocation check')}catch(e){$('diagnosticResult').textContent+='\nFAIL — Revocation check'}}
+ }catch(e){signingOut=false;signOut.disabled=false;change.disabled=true;signOut.textContent='Sign out';clearIdentity();$('employeePanel').hidden=true;notice('Unable to complete sign out. Please try again.','error')}
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkSession()});
+window.addEventListener('online',checkSession);
+window.addEventListener('pageshow',event=>{if(event.persisted){const previous=token;showLogin('Please sign in again.','error');if(previous)call('logout',[previous]).catch(()=>{})}});
+const testMode=new URLSearchParams(location.search).get('test')==='1';
+if(testMode){
+ $('diagnostics').hidden=false;
+ $('runDiagnostics').addEventListener('click',async()=>{
+  const button=$('runDiagnostics'),out=$('diagnosticResult');if(button.disabled||token)return;button.disabled=true;signIn.disabled=true;forgot.disabled=true;
+  const badToken='0'.repeat(64), lines=[];
+  const checks=[
+   ['v1 POST ping / CORS',()=>rpc('ping',[],1),r=>!r.error&&r.result&&r.result.ok===true],
+   ['Unapproved v1 action rejected',()=>rpc('login',[],1),r=>r.error===true&&r.result===null],
+   ['Malformed v2 login rejected',()=>rpc('login',[{bad:true},'not-a-password']),r=>r.error===true&&r.result===null],
+   ['Unknown session rejected',()=>rpc('session',[badToken]),r=>!r.error&&r.result&&r.result.success===false&&r.result.code==='AUTH_REQUIRED'],
+   ['Unauthenticated password change rejected',()=>rpc('changePassword',[badToken]),r=>!r.error&&r.result&&r.result.ok===false],
+   ['Transaction write unavailable',()=>rpc('saveEmployeeTransaction',[badToken]),r=>r.error===true&&r.result===null],
+   ['Invalid login generic failure',()=>rpc('login',['invalid-test-identifier','not-a-password']),r=>!r.error&&r.result&&r.result.success===false&&!r.result.sessionToken]
+  ];
+  let passed=0;for(const [label,run,valid] of checks){try{if(!valid(await run()))throw Error();lines.push('PASS — '+label);passed++}catch(e){lines.push('FAIL — '+label)}out.textContent=lines.join('\n')}
+  out.textContent+='\n\n'+passed+'/'+checks.length+' passed';button.disabled=false;signIn.disabled=false;forgot.disabled=false;
+ })
+}
+showLogin();
 </script></body></html>
