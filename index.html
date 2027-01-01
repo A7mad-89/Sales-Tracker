@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Y1PkUqFDUQcVjaaWAyXg1vzKCrZNg+RnIsTSVx++Y5Q='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><title>Sales Tracker – TEST</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-fifSE5MDvQ8K3C0Qc7ljYW9v60RPYQQkQ0EG9MEH09g='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><title>Sales Tracker – TEST</title><style>
     * {
       box-sizing: border-box;
     }
@@ -506,7 +506,7 @@ signIn.addEventListener('click',async event=>{
  if(!event.isTrusted||busy||token||!form.reportValidity())return;
  const entered=identifier.value.trim(), enteredPassword=password.value, save=remember.checked;
  if(!entered||!enteredPassword)return;
- const started=performance.now();
+ const started=performance.now(), warmAtSignIn=warmState;
  setBusy(true);concealPassword();notice('Signing in…');password.value='';
  try{
   const result=await call('login',[entered,enteredPassword]);
@@ -519,7 +519,7 @@ signIn.addEventListener('click',async event=>{
   if(testMode){
    const elapsed=Math.round(performance.now()-started), t=result.timing;
    const validTiming=t&&['directoryAndGlobalBudgetMs','authAndSessionMs','totalMs'].every(k=>Number.isFinite(t[k])&&t[k]>=0);
-   $('diagnosticResult').textContent='Sign-in elapsed: '+(elapsed/1000).toFixed(2)+' s'+(validTiming?'\nServer login: '+(t.totalMs/1000).toFixed(2)+' s\nDirectory + initial limit: '+(t.directoryAndGlobalBudgetMs/1000).toFixed(2)+' s\nFirebase + session: '+(t.authAndSessionMs/1000).toFixed(2)+' s':'\nServer phase timings unavailable.');
+   $('diagnosticResult').textContent='Sign-in elapsed: '+(elapsed/1000).toFixed(2)+' s'+(validTiming?'\nServer login: '+(t.totalMs/1000).toFixed(2)+' s\nDirectory + initial limit: '+(t.directoryAndGlobalBudgetMs/1000).toFixed(2)+' s\nFirebase + session: '+(t.authAndSessionMs/1000).toFixed(2)+' s':'\nServer phase timings unavailable.')+(warmExperiment?'\nWarm-up before sign-in: '+warmAtSignIn:'');
   }
  }catch(e){notice('Unable to connect. Please try again.','error')}finally{password.value='';setBusy(false)}
 });
@@ -559,6 +559,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('online',checkSession);
 window.addEventListener('pageshow',event=>{if(event.persisted){const previous=token;showLogin('Please sign in again.','error');if(previous)call('logout',[previous]).catch(()=>{})}});
 const testMode=new URLSearchParams(location.search).get('test')==='1';
+const warmExperiment=testMode&&new URLSearchParams(location.search).get('warm')==='1';
+let warmState='not started';
 if(testMode){
  $('diagnostics').hidden=false;
  $('runDiagnostics').addEventListener('click',async()=>{
@@ -1288,4 +1290,15 @@ mountCustomSelects();
 
 
 showLogin();
+// Explicit TEST experiment only: one credential-free, non-blocking ping per page load.
+if(warmExperiment){
+ warmState='pending';
+ const started=performance.now();
+ $('diagnosticResult').textContent='Warm-up pending; you may sign in now.';
+ rpc('ping',[],1).then(r=>{
+  warmState=(!r.error&&r.action==='ping'&&r.result?.ok===true)?'completed ('+((performance.now()-started)/1000).toFixed(2)+' s)':'failed';
+ }).catch(()=>{warmState='failed'}).finally(()=>{
+  if(!busy&&!token&&!$('runDiagnostics').disabled&&$('diagnosticResult').textContent.startsWith('Warm-up pending'))$('diagnosticResult').textContent='Warm-up: '+warmState;
+ });
+}
 </script></body></html>
