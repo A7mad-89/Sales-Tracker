@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-EKe9fHWC7IYwXb+FFK0fbp7IKT4ww+CmYvcxauGXjdc='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Sales Tracker – TEST</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Y1PkUqFDUQcVjaaWAyXg1vzKCrZNg+RnIsTSVx++Y5Q='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><title>Sales Tracker – TEST</title><style>
     * {
       box-sizing: border-box;
     }
@@ -506,6 +506,7 @@ signIn.addEventListener('click',async event=>{
  if(!event.isTrusted||busy||token||!form.reportValidity())return;
  const entered=identifier.value.trim(), enteredPassword=password.value, save=remember.checked;
  if(!entered||!enteredPassword)return;
+ const started=performance.now();
  setBusy(true);concealPassword();notice('Signing in…');password.value='';
  try{
   const result=await call('login',[entered,enteredPassword]);
@@ -515,6 +516,11 @@ signIn.addEventListener('click',async event=>{
   token=result.sessionToken;expiresAt=result.expiresAt;
   try{if(save)localStorage.setItem(rememberedKey,entered);else localStorage.removeItem(rememberedKey)}catch(e){}
   showHome(result.user);startTimer();notice('Sign-in successful.','success');
+  if(testMode){
+   const elapsed=Math.round(performance.now()-started), t=result.timing;
+   const validTiming=t&&['directoryAndGlobalBudgetMs','authAndSessionMs','totalMs'].every(k=>Number.isFinite(t[k])&&t[k]>=0);
+   $('diagnosticResult').textContent='Sign-in elapsed: '+(elapsed/1000).toFixed(2)+' s'+(validTiming?'\nServer login: '+(t.totalMs/1000).toFixed(2)+' s\nDirectory + initial limit: '+(t.directoryAndGlobalBudgetMs/1000).toFixed(2)+' s\nFirebase + session: '+(t.authAndSessionMs/1000).toFixed(2)+' s':'\nServer phase timings unavailable.');
+  }
  }catch(e){notice('Unable to connect. Please try again.','error')}finally{password.value='';setBusy(false)}
 });
 async function checkSession(){
