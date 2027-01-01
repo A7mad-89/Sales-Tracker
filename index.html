@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MmaeZCkoSlW5+KlXuhNW8EeWiOHXKa7K81FHh1SQKMk='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Sales Tracker – TEST</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-gu8WyfspxsFqs3yGttWIXl0aC2JAvbLvvZW4PhjHWB8='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Sales Tracker – TEST</title><style>
     * {
       box-sizing: border-box;
     }
@@ -324,6 +324,13 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 #entry .select-options button{display:block;width:100%;min-height:44px;padding:10px 12px;text-align:left;white-space:nowrap;overflow-x:auto;background:var(--field);color:var(--ink);border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer}#entry .select-options button[aria-selected=true]{outline:2px solid var(--focus);outline-offset:-2px}
 #entry .select-trigger:disabled{opacity:.6}
 @media(max-width:700px){#entry .split{grid-template-columns:1fr}}@media(max-width:500px){#entry .grid{grid-template-columns:1fr}}
+
+#scanDialog{width:min(94vw,520px);max-height:90vh;box-sizing:border-box;border:1px solid var(--fieldline);border-radius:18px;padding:18px;background:var(--field);color:var(--ink);overflow:auto}
+#scanDialog::backdrop{background:rgba(0,0,0,.76)}
+#scanDialog h2{font-size:20px;margin:0 0 8px}
+#scanDialog p{font-size:14px;line-height:1.45;margin:8px 0}
+#scanVideo{display:block;width:100%;max-height:52vh;aspect-ratio:4/3;object-fit:contain;background:#090c11;border-radius:12px}
+#scanCancel{width:100%;min-height:48px;border-radius:10px;margin-top:12px;border:1px solid var(--fieldline);background:var(--field);color:var(--ink);font:600 15px system-ui;cursor:pointer}
 </style></head><body>
 
 <header><div class="brand" id="portalBrand">Sales Tracker</div><div class="nav"><button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button><div id="headerAccountActions" class="header-account-actions" hidden><button class="header-action" id="changePasswordButton" type="button">Change Password</button><button class="header-action signout" id="signOutButton" type="button">Sign out</button></div></div></header><main class="login-mode"><div class="login-card" id="loginCard">
@@ -445,7 +452,8 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 
 
 
-    </details></div><section id="entry" hidden><button class="back" id="entryHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label">Home</span></button><h1 id="entryTitle">New Transaction</h1><div id="entryGeneralStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="back" type="button" id="entryRetry" hidden>Retry</button><form id="form" autocomplete="off" hidden><fieldset id="entryFields" disabled><section class="panel details"><h2>Transaction Details</h2><div class="grid"><div><label for="date">Date <b class="required">*</b></label><input type="date" id="date" required><output id="dateDisplay" class="muted" for="date"></output></div><div><label for="shift">Shift <b class="required">*</b></label><select id="shift" required><option value="" disabled hidden selected>Select shift</option></select></div><div><label for="pos">POS Name <b class="required">*</b></label><select id="pos" required><option value="" disabled hidden selected>Select POS</option></select></div><div><label for="unicode">Unicode</label><input id="unicode" readonly placeholder="Auto-filled"></div></div></section><div class="split"><section class="panel sale"><h2 id="soldHeading">Device Sold <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="soldHeading"><label><input type="radio" name="sold" value="Yes" required><span>Yes</span></label><label><input type="radio" name="sold" value="No"><span>No</span></label></div><div id="saleFields" hidden style="margin-top:18px" class="grid"><div class="wide"><label for="consumer">Consumer &amp; Sale Type <b class="required">*</b></label><select id="consumer"><option value="" disabled hidden selected>Select consumer &amp; sale type</option></select></div><div><label for="model">Device Model <b class="required">*</b></label><select id="model"><option value="" disabled hidden selected>Select model</option></select></div><div><label for="color">Color <b class="required">*</b></label><select id="color"><option value="" disabled hidden selected>Select color</option></select></div><div class="wide"><label for="serial">Serial Number <span id="serialRule" class="required">*</span></label><div class="serial-scan-row"><input id="serial" maxlength="150" placeholder="Enter serial number" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="scanSerialStatus"><button id="scanSerialButton" type="button" aria-label="Camera scan (next TEST stage)" title="Live camera scan will be enabled in the next TEST stage" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Scan</span></button></div><div id="scanSerialStatus" role="status" aria-live="polite" hidden></div><button class="back" id="serialRetry" type="button" hidden>Retry serial check</button></div></div></section><section class="panel trial"><h2 id="trialHeading">Guided Trial <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="trialHeading"><label><input type="radio" name="trial" value="Yes" required><span>Yes</span></label><label><input type="radio" name="trial" value="No"><span>No</span></label></div><div id="trialFields" hidden style="margin-top:18px"><label for="trialType">Type <b class="required">*</b></label><select id="trialType"><option value="" disabled hidden selected>Select type</option></select></div></section></div></fieldset></form><div class="footer" id="entryFooter"><div id="hint" class="muted">Complete all required fields to enable submission.</div><div id="msg" hidden></div><div id="entryStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="submit" id="submit" type="submit" form="form" disabled>Submit</button></div></section></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><script>
+    </details></div><section id="entry" hidden><button class="back" id="entryHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label">Home</span></button><h1 id="entryTitle">New Transaction</h1><div id="entryGeneralStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="back" type="button" id="entryRetry" hidden>Retry</button><form id="form" autocomplete="off" hidden><fieldset id="entryFields" disabled><section class="panel details"><h2>Transaction Details</h2><div class="grid"><div><label for="date">Date <b class="required">*</b></label><input type="date" id="date" required><output id="dateDisplay" class="muted" for="date"></output></div><div><label for="shift">Shift <b class="required">*</b></label><select id="shift" required><option value="" disabled hidden selected>Select shift</option></select></div><div><label for="pos">POS Name <b class="required">*</b></label><select id="pos" required><option value="" disabled hidden selected>Select POS</option></select></div><div><label for="unicode">Unicode</label><input id="unicode" readonly placeholder="Auto-filled"></div></div></section><div class="split"><section class="panel sale"><h2 id="soldHeading">Device Sold <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="soldHeading"><label><input type="radio" name="sold" value="Yes" required><span>Yes</span></label><label><input type="radio" name="sold" value="No"><span>No</span></label></div><div id="saleFields" hidden style="margin-top:18px" class="grid"><div class="wide"><label for="consumer">Consumer &amp; Sale Type <b class="required">*</b></label><select id="consumer"><option value="" disabled hidden selected>Select consumer &amp; sale type</option></select></div><div><label for="model">Device Model <b class="required">*</b></label><select id="model"><option value="" disabled hidden selected>Select model</option></select></div><div><label for="color">Color <b class="required">*</b></label><select id="color"><option value="" disabled hidden selected>Select color</option></select></div><div class="wide"><label for="serial">Serial Number <span id="serialRule" class="required">*</span></label><div class="serial-scan-row"><input id="serial" maxlength="150" placeholder="Enter serial number" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="scanSerialStatus"><button id="scanSerialButton" type="button" aria-label="Scan device Data Matrix" title="Scan device Data Matrix" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Scan</span></button></div><div id="scanSerialStatus" role="status" aria-live="polite" hidden></div><button class="back" id="serialRetry" type="button" hidden>Retry serial check</button></div></div></section><section class="panel trial"><h2 id="trialHeading">Guided Trial <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="trialHeading"><label><input type="radio" name="trial" value="Yes" required><span>Yes</span></label><label><input type="radio" name="trial" value="No"><span>No</span></label></div><div id="trialFields" hidden style="margin-top:18px"><label for="trialType">Type <b class="required">*</b></label><select id="trialType"><option value="" disabled hidden selected>Select type</option></select></div></section></div></fieldset></form><div class="footer" id="entryFooter"><div id="hint" class="muted">Complete all required fields to enable submission.</div><div id="msg" hidden></div><div id="entryStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="submit" id="submit" type="submit" form="form" disabled>Submit</button></div></section></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><dialog id="scanDialog" aria-labelledby="scanTitle" aria-describedby="scanHelp"><h2 id="scanTitle">Scan Serial Number</h2><p id="scanHelp">Point the rear camera at the square Data Matrix on the device box. Keep it in focus.</p><video id="scanVideo" autoplay muted playsinline webkit-playsinline></video><p id="scanCameraStatus" role="status" aria-live="polite">Starting camera…</p><button id="scanCancel" type="button">Cancel</button></dialog>
+<script>
 'use strict';
 const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
 const $=id=>document.getElementById(id);
@@ -714,7 +722,7 @@ mountCustomSelects();
       if (!show) el.value='';
     });
   }
-  /* Stage 4.3: Serial preflight and GS1 Data Matrix photo scanner.
+  /* Stage 4.3: Serial preflight and GS1 Data Matrix live camera scanner.
      No draft, photo, or decoded barcode is persisted in browser storage. */
   let serialVersion=0, serialTimer=null, serialState='idle', serialGTIN='', serialVerifiedKey='';
   let serialRetryAction=null, serialDecoderCancel=null, serialCaptureTicket=null;
@@ -771,11 +779,147 @@ mountCustomSelects();
     return serialState==='valid' && serialVerifiedKey===serialCurrentKey();
   }
   function serialControls() {
+    if(serialState==='scanning' && !serialCanCheck())serialReset();
     if(entryRadio('sold')!=='Yes' &&
         (serialState!=='idle'||serialGTIN||serialCaptureTicket||!entryEl('scanSerialStatus').hidden))serialReset();
-    entryEl('scanSerialButton').disabled=true;
+    entryEl('scanSerialButton').disabled=!serialCanCheck() || serialState==='scanning' || serialState==='checking';
     entryEl('serialRetry').disabled=!serialCanCheck() || serialState==='scanning' || serialState==='checking';
   }
+  // All frames stay in a private in-memory canvas. Only the parsed GTIN and
+  // serial go to the existing authenticated preflight. No image upload.
+  let scanLibraryPromise=null;
+  function scanLibrary() {
+    if(scanLibraryPromise)return scanLibraryPromise;
+    const root=new URL('./',document.baseURI);
+    scanLibraryPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=new URL('zxing-reader-2.2.4.js',root).href;
+      script.integrity='sha256-qO2J5S6uQVKF5Uq8VV+hvNW9/MfU1Yai+FqIZpt8Zqo=';
+      script.onload=async()=>{
+        try{
+          const reader=window.ZXingWASM;
+          if(!reader || typeof reader.readBarcodes!=='function')throw Error('Reader unavailable');
+          await reader.prepareZXingModule({overrides:{locateFile:path=>{
+            if(path!=='zxing_reader.wasm')throw Error('Unexpected decoder resource');
+            return new URL(path,root).href;
+          }},fireImmediately:true});
+          resolve(reader);
+        }catch(e){script.remove();reject(e);}
+      };
+      script.onerror=()=>{script.remove();reject(Error('Reader unavailable'));};
+      document.head.append(script);
+    }).catch(e=>{scanLibraryPromise=null;throw e;});
+    return scanLibraryPromise;
+  }
+  function parseScanResult(result) {
+    if(!result || result.format!=='DataMatrix' || !result.isValid ||
+       result.symbologyIdentifier!==']d2' || result.sequenceSize!==-1)return null;
+    // Square symbol dimensions are module dimensions, not camera perspective.
+    const symbol=result.symbol;
+    if(!symbol || !symbol.width || symbol.width!==symbol.height)return null;
+    if(!result.bytes || result.bytes.length>512)return null;
+    let text=String.fromCharCode(...result.bytes);
+    if(text.length>512)return null;
+    if(text.startsWith('\x1d'))text=text.slice(1);
+    const fixed={'01':14,'11':6,'13':6,'15':6,'17':6};
+    const variable={'10':20,'21':20,'240':30,'241':30,'91':90,'92':90,'93':90,'94':90,'95':90,'96':90,'97':90,'98':90,'99':90};
+    const fields={};
+    while(text){
+      const ai=Object.keys({...fixed,...variable}).sort((a,b)=>b.length-a.length).find(k=>text.startsWith(k));
+      if(!ai || Object.hasOwn(fields,ai))return null;
+      text=text.slice(ai.length);
+      let value;
+      if(fixed[ai]){
+        value=text.slice(0,fixed[ai]);text=text.slice(fixed[ai]);
+        if(value.length!==fixed[ai]||!/^\d+$/.test(value))return null;
+      }else{
+        const end=text.indexOf('\x1d');value=end<0?text:text.slice(0,end);text=end<0?'':text.slice(end+1);
+        if(!value || value.length>variable[ai] || !/^[!"%&'()*+,\-./0-9:;<=>?A-Z_a-z]+$/.test(value))return null;
+      }
+      fields[ai]=value;
+    }
+    const gtin=fields['01'],serial=fields['21'];
+    if(!gtin||!serial)return null;
+    const sum=[...gtin.slice(0,-1)].reduce((a,d,i)=>a+Number(d)*(i%2===0?3:1),0);
+    if(Number(gtin[13])!==(10-sum%10)%10)return null;
+    return {gtin,serial};
+  }
+  function cancelLiveScan() {
+    if(serialState!=='scanning')return;
+    serialReset();
+    updateEntry();
+  }
+  async function startLiveScan() {
+    if(!serialCanCheck() || serialState==='scanning'||serialState==='checking')return;
+    serialReset();
+    entryEl('serial').value='';
+    const version=serialVersion,token=currentSession(),generation=entryGeneration;
+    const dialog=entryEl('scanDialog'),video=entryEl('scanVideo'),status=entryEl('scanCameraStatus');
+    let stream=null,stopped=false,timer=null,timeout=null;
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const current=()=>!stopped&&version===serialVersion&&entryCurrent(generation,token)&&serialCanCheck()&&serialState==='scanning';
+    const stopTracks=s=>{if(s)s.getTracks().forEach(t=>t.stop());};
+    const cleanup=()=>{
+      stopped=true;clearTimeout(timer);clearTimeout(timeout);stopTracks(stream);
+      video.pause();video.srcObject=null;canvas.width=canvas.height=0;
+      if(dialog.open)dialog.close();
+    };
+    const fail=message=>{
+      if(!current())return;
+      serialReset();serialState='invalid';serialStatus(message,'error');updateEntry();
+    };
+    serialDecoderCancel=cleanup;serialState='scanning';updateEntry();
+    try{
+      if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || typeof dialog.showModal!=='function' || !ctx){
+        fail('Camera scanning is unavailable in this browser. Use Safari on iPhone or Chrome on Android, or enter the serial manually.');return;
+      }
+      status.textContent='Allow camera access to begin scanning…';dialog.showModal();
+      // Call from the user click; allow cancel even if the permission prompt is pending.
+      const cameraPromise=navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+      const readerPromise=scanLibrary();
+      readerPromise.catch(()=>{});
+      timeout=setTimeout(()=>fail('The camera or scanner did not start. Try again or enter the serial manually.'),45000);
+      const acquired=await cameraPromise;
+      if(!current()){stopTracks(acquired);return;}
+      stream=acquired;
+      for(const track of stream.getVideoTracks())track.addEventListener('ended',()=>fail('Camera disconnected. Try again or enter the serial manually.'),{once:true});
+      video.muted=true;video.srcObject=stream;
+      await video.play();
+      if(!current())return;
+      status.textContent='Loading Data Matrix reader…';
+      const reader=await readerPromise;
+      if(!current())return;
+      clearTimeout(timeout);status.textContent='Scanning… Hold the code steady.';
+      const frame=async()=>{
+        if(!current())return;
+        try{
+          if(video.readyState>=2 && video.videoWidth&&video.videoHeight){
+            const scale=Math.min(1,1280/Math.max(video.videoWidth,video.videoHeight));
+            const w=Math.round(video.videoWidth*scale),h=Math.round(video.videoHeight*scale);
+            if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+            ctx.drawImage(video,0,0,w,h);
+            const results=await reader.readBarcodes(ctx.getImageData(0,0,w,h),{formats:['DataMatrix'],tryHarder:true,tryRotate:true,tryInvert:true,maxNumberOfSymbols:2,textMode:'Plain'});
+            if(!current())return;
+            const valid=results.map(parseScanResult).filter(Boolean);
+            if(valid.length===1){
+              const found=valid[0];
+              // Transition before closing to prevent the close event canceling preflight.
+              serialState='checking';serialDecoderCancel=null;cleanup();
+              validateSerialCandidate(found.serial,found.gtin,version,true);return;
+            }
+            if(results.length)status.textContent=valid.length>1?'Show only one device code at a time.':'Use a square GS1 Data Matrix containing product code and serial.';
+          }
+        }catch(e){fail('The scanner could not read the camera feed. Try again or enter the serial manually.');return;}
+        if(current())timer=setTimeout(frame,220);
+      };
+      frame();
+    }catch(e){
+      if(!current())return;
+      const denied=e?.name==='NotAllowedError'||e?.name==='SecurityError';
+      fail(denied?'Camera permission denied. Allow access in browser settings, or enter the serial manually.':'Unable to start the camera. Try again or enter the serial manually.');
+    }
+  }
+
   function serialManualChanged() {
     // Direct input is deliberately treated as manual, even after a previous scan.
     serialReset(true);
@@ -1111,6 +1255,12 @@ mountCustomSelects();
   entryEl('entryRetry').addEventListener('click',()=>{if (!entryBusy && entryRetryAction) entryRetryAction();});
   entryEl('model').addEventListener('change',()=>{entryColors();serialSelectionChanged();});
   entryEl('color').addEventListener('change',serialSelectionChanged);
+  entryEl('scanSerialButton').addEventListener('click',startLiveScan);
+  entryEl('scanCancel').addEventListener('click',cancelLiveScan);
+  entryEl('scanDialog').addEventListener('cancel',e=>{e.preventDefault();cancelLiveScan();});
+  entryEl('scanDialog').addEventListener('close',()=>{if(serialState==='scanning'&&!entryEl('scanDialog').open)cancelLiveScan();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelLiveScan();});
+  window.addEventListener('pagehide',cancelLiveScan);
   entryEl('serial').addEventListener('input',serialManualChanged);
   entryEl('serial').addEventListener('blur',serialManualBlur);
   entryEl('serialRetry').addEventListener('click',()=>{if(serialRetryAction&&serialCanCheck())serialRetryAction();});
