@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yqKw58GQVbdeAIhPWxg2ClbRpA50uvkyfXD4qaa7NYw='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Sales Tracker – TEST</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MmaeZCkoSlW5+KlXuhNW8EeWiOHXKa7K81FHh1SQKMk='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Sales Tracker – TEST</title><style>
     * {
       box-sizing: border-box;
     }
@@ -265,6 +265,65 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 
 
 #diagnostics{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}#diagnosticResult{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui}#runDiagnostics{padding:10px;border:1px solid var(--fieldline);border-radius:10px;background:var(--field);color:var(--ink);cursor:pointer}.tile:disabled:hover{border-color:inherit}.stage-note{margin-block:20px}.remember input{min-height:0}.reset{cursor:pointer}.notice{margin-top:18px}
+/* Stage 4.2: retain V7 entry layout; scope overrides to the employee form. */
+#entry .grid > div{min-width:0}
+#entry label{margin:0 0 7px;font-size:13px}
+#entry .choices label{margin:0}
+#entry input:not([type=radio]),#entry select{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border-radius:12px}
+#entry .choices input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+#entry .choices span{overflow-wrap:anywhere}
+#entry h2{margin:0 0 19px}
+#entry input[readonly]{background:#202230;color:var(--subtle)}
+[data-theme=light] #entry input[readonly]{background:#eef0f6}
+#entry .footer{font-size:inherit;margin:22px 0}
+#entry .submit{width:min(100%,360px);margin:0;font-size:17px;min-height:56px;font-weight:750}
+#entry .submit:disabled{opacity:1}
+/* Stage 4.3: separate serial validation, general form feedback, and confirmed save. */
+#entry{width:100%;min-width:0}
+#entryFields{border:0;padding:0;margin:0;min-width:0}
+#entryFields:disabled{opacity:.82;pointer-events:none}
+#entry .footer{display:flex;flex-direction:column;align-items:center;gap:12px}
+#entry .entry-feedback{width:min(100%,660px);display:flex;align-items:center;gap:12px;box-sizing:border-box;margin:0 auto;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;text-align:left;overflow-wrap:anywhere;white-space:pre-line}
+#entry #entryGeneralStatus{width:100%;margin:0 0 14px}
+#entry .entry-feedback.success,#entry #scanSerialStatus[data-state="success"]{background:#123629;border-color:#38835d;color:#dcfce7}
+#entry .entry-feedback.error,#entry #scanSerialStatus[data-state="error"]{background:#381f29;border-color:#a84d60;color:#ffe4e9}
+#entry .entry-feedback.success:before,#entry .entry-feedback.error:before,#entry #scanSerialStatus[data-state="success"]:before,#entry #scanSerialStatus[data-state="error"]:before{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;color:#fff;font:800 19px/1 system-ui,sans-serif}
+#entry .entry-feedback.success:before,#entry #scanSerialStatus[data-state="success"]:before{content:'✓';background:#16834e}
+#entry .entry-feedback.error:before,#entry #scanSerialStatus[data-state="error"]:before{content:'×';background:#bd3450;font-size:23px}
+[data-theme=light] #entry .entry-feedback.success,[data-theme=light] #entry #scanSerialStatus[data-state="success"]{background:#e6f6ed;border-color:#9bcfb0;color:#175b37}
+[data-theme=light] #entry .entry-feedback.error,[data-theme=light] #entry #scanSerialStatus[data-state="error"]{background:#fff0f2;border-color:#e5a1ae;color:#87253b}
+[data-theme=light] #entry .entry-feedback.success:before,[data-theme=light] #entry #scanSerialStatus[data-state="success"]:before{background:#167748}
+[data-theme=light] #entry .entry-feedback.error:before,[data-theme=light] #entry #scanSerialStatus[data-state="error"]:before{background:#b32a46}
+#entry #entryRetry{margin:0 0 12px;min-height:40px;padding:6px 12px}
+#entry #hint{margin:0;text-align:center}
+#entry #submit[data-saving="true"]{background:#59477e;color:#f7f1ff;cursor:wait}
+[data-theme=light] #entry #submit[data-saving="true"]{background:#d9c9f2;color:#513572}
+@media(max-width:500px){#entry .entry-feedback{padding:12px;gap:10px;font-size:13px}}
+#entry #msg{overflow-wrap:anywhere}
+#entry #msg:empty{display:none}
+#entry .serial-scan-row{display:flex;align-items:stretch;gap:8px}
+#entry .serial-scan-row #serial{min-width:0;flex:1}
+#entry #scanSerialButton{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:7px;padding:0 12px;border:1px solid var(--fieldline);border-radius:12px;color:var(--ink);background:var(--field);font:650 13px system-ui,sans-serif;cursor:pointer}
+#entry #scanSerialButton:hover{border-color:var(--focus)}
+#entry #scanSerialButton:disabled{opacity:.55;cursor:not-allowed}
+#entry #scanSerialStatus{font-size:13px;font-weight:600;color:var(--muted);margin-top:10px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+#entry #scanSerialStatus[data-state="success"],#entry #scanSerialStatus[data-state="error"]{display:flex;align-items:flex-start;gap:10px;width:100%;padding:12px;border-width:1px;border-style:solid;border-radius:10px;font-size:14px;box-sizing:border-box}
+#entry #scanSerialStatus[data-state="success"]{align-items:center}
+#entry #scanSerialStatus[data-state="success"]:before,#entry #scanSerialStatus[data-state="error"]:before{width:26px;height:26px;flex-basis:26px}
+#entry #serialRetry{font-size:12px;min-height:32px;padding:4px 0;text-decoration:underline}
+
+@media(max-width:500px){#entry .grid{grid-template-columns:1fr}#entry .wide{grid-column:auto}}
+
+#entry input[type=date]{min-width:0;max-width:100%;box-sizing:border-box;direction:ltr}
+#entry .panel{margin:0 0 16px}#entry .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#entry .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#entry .wide{grid-column:1/-1}#entry .choices{display:flex;gap:12px}#entry .choices label{flex:1;cursor:pointer}
+#entry .choices label span{display:block;text-align:center;padding:12px;border-radius:12px}#entry .choices input:focus-visible+span{outline:2px solid var(--focus)}
+#entry [hidden]{display:none!important}
+#entry .custom-select{position:relative;min-width:0}#entry .select-trigger{font:inherit;width:100%;text-align:left;min-height:48px;padding:10px 12px;white-space:nowrap;overflow-x:auto;border:1px solid var(--fieldline);border-radius:12px;background:var(--field);color:var(--ink)}
+#entry .select-options{margin-top:4px;border:1px solid var(--fieldline);border-radius:12px;overflow:auto;max-height:240px}
+#entry .select-options button{display:block;width:100%;min-height:44px;padding:10px 12px;text-align:left;white-space:nowrap;overflow-x:auto;background:var(--field);color:var(--ink);border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer}#entry .select-options button[aria-selected=true]{outline:2px solid var(--focus);outline-offset:-2px}
+#entry .select-trigger:disabled{opacity:.6}
+@media(max-width:700px){#entry .split{grid-template-columns:1fr}}@media(max-width:500px){#entry .grid{grid-template-columns:1fr}}
 </style></head><body>
 
 <header><div class="brand" id="portalBrand">Sales Tracker</div><div class="nav"><button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button><div id="headerAccountActions" class="header-account-actions" hidden><button class="header-action" id="changePasswordButton" type="button">Change Password</button><button class="header-action signout" id="signOutButton" type="button">Sign out</button></div></div></header><main class="login-mode"><div class="login-card" id="loginCard">
@@ -351,7 +410,7 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 
   </form>
 
-  </div><section id="employeePanel" hidden><div id="employeeHome"><h1>Welcome <span id="welcomeName"></span></h1><div class="homegrid"><button class="tile" type="button" id="newTransactionButton" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><strong>New Transaction</strong><small>Record your daily transactions</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Transaction Log</strong><small>Review and edit your previous transactions.</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-4M12 15V7M17 15V4"/></svg></span><strong>My Dashboard</strong><small>Review your performance</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div><p class="stage-note">Transaction tools will become available in the next TEST stages.</p><details><summary>Account details</summary>
+  </div><section id="employeePanel" hidden><div id="employeeHome"><h1>Welcome <span id="welcomeName"></span></h1><div class="homegrid"><button class="tile" type="button" id="newTransactionButton"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><strong>New Transaction</strong><small>Record your daily transactions</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Transaction Log</strong><small>Review and edit your previous transactions.</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-4M12 15V7M17 15V4"/></svg></span><strong>My Dashboard</strong><small>Review your performance</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div><p class="stage-note">Transaction Log and My Dashboard will become available in later TEST stages.</p><details><summary>Account details</summary>
 
     
 
@@ -386,7 +445,7 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 
 
 
-    </details></div></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><script>
+    </details></div><section id="entry" hidden><button class="back" id="entryHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label">Home</span></button><h1 id="entryTitle">New Transaction</h1><div id="entryGeneralStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="back" type="button" id="entryRetry" hidden>Retry</button><form id="form" autocomplete="off" hidden><fieldset id="entryFields" disabled><section class="panel details"><h2>Transaction Details</h2><div class="grid"><div><label for="date">Date <b class="required">*</b></label><input type="date" id="date" required><output id="dateDisplay" class="muted" for="date"></output></div><div><label for="shift">Shift <b class="required">*</b></label><select id="shift" required><option value="" disabled hidden selected>Select shift</option></select></div><div><label for="pos">POS Name <b class="required">*</b></label><select id="pos" required><option value="" disabled hidden selected>Select POS</option></select></div><div><label for="unicode">Unicode</label><input id="unicode" readonly placeholder="Auto-filled"></div></div></section><div class="split"><section class="panel sale"><h2 id="soldHeading">Device Sold <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="soldHeading"><label><input type="radio" name="sold" value="Yes" required><span>Yes</span></label><label><input type="radio" name="sold" value="No"><span>No</span></label></div><div id="saleFields" hidden style="margin-top:18px" class="grid"><div class="wide"><label for="consumer">Consumer &amp; Sale Type <b class="required">*</b></label><select id="consumer"><option value="" disabled hidden selected>Select consumer &amp; sale type</option></select></div><div><label for="model">Device Model <b class="required">*</b></label><select id="model"><option value="" disabled hidden selected>Select model</option></select></div><div><label for="color">Color <b class="required">*</b></label><select id="color"><option value="" disabled hidden selected>Select color</option></select></div><div class="wide"><label for="serial">Serial Number <span id="serialRule" class="required">*</span></label><div class="serial-scan-row"><input id="serial" maxlength="150" placeholder="Enter serial number" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="scanSerialStatus"><button id="scanSerialButton" type="button" aria-label="Camera scan (next TEST stage)" title="Live camera scan will be enabled in the next TEST stage" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Scan</span></button></div><div id="scanSerialStatus" role="status" aria-live="polite" hidden></div><button class="back" id="serialRetry" type="button" hidden>Retry serial check</button></div></div></section><section class="panel trial"><h2 id="trialHeading">Guided Trial <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="trialHeading"><label><input type="radio" name="trial" value="Yes" required><span>Yes</span></label><label><input type="radio" name="trial" value="No"><span>No</span></label></div><div id="trialFields" hidden style="margin-top:18px"><label for="trialType">Type <b class="required">*</b></label><select id="trialType"><option value="" disabled hidden selected>Select type</option></select></div></section></div></fieldset></form><div class="footer" id="entryFooter"><div id="hint" class="muted">Complete all required fields to enable submission.</div><div id="msg" hidden></div><div id="entryStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="submit" id="submit" type="submit" form="form" disabled>Submit</button></div></section></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><script>
 'use strict';
 const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
 const $=id=>document.getElementById(id);
@@ -422,9 +481,9 @@ function validUser(user){return !!(user&&Object.values(fields).every(field=>type
 function validSession(result){return !!(result&&result.success===true&&validUser(result.user)&&Number.isFinite(result.expiresAt)&&result.expiresAt>Date.now())}
 function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
 function startTimer(){stopTimer();timer=setInterval(checkSession,60000)}
-function showHome(user){$('loginCard').hidden=true;$('employeePanel').hidden=false;$('headerAccountActions').hidden=false;document.querySelector('main').classList.remove('login-mode');$('portalBrand').textContent='Transaction Tracker';$('welcomeName').textContent=user.brName;for(const [id,key] of Object.entries(fields))$(id).textContent=user[key]}
+function showHome(user){$('loginCard').hidden=true;$('employeePanel').hidden=false;$('headerAccountActions').hidden=false;document.querySelector('main').classList.remove('login-mode');$('portalBrand').textContent='Transaction Tracker';$('welcomeName').textContent=user.brName;for(const [id,key] of Object.entries(fields))$(id).textContent=user[key];entrySessionVerified(user)}
 function clearIdentity(){for(const id of Object.keys(fields))$(id).textContent='';$('welcomeName').textContent=''}
-function showLogin(message,type){stopTimer();token=null;expiresAt=0;checking=false;signingOut=false;logoutPending=false;clearIdentity();$('employeePanel').hidden=true;$('loginCard').hidden=false;$('headerAccountActions').hidden=true;document.querySelector('main').classList.add('login-mode');$('portalBrand').textContent='Sales Tracker';form.reset();concealPassword();setBusy(false);change.disabled=false;signOut.disabled=false;signOut.textContent='Sign out';loadRemembered();notice(message,type)}
+function showLogin(message,type){clearEntrySession();stopTimer();token=null;expiresAt=0;checking=false;signingOut=false;logoutPending=false;clearIdentity();$('employeePanel').hidden=true;$('loginCard').hidden=false;$('headerAccountActions').hidden=true;document.querySelector('main').classList.add('login-mode');$('portalBrand').textContent='Sales Tracker';form.reset();concealPassword();setBusy(false);change.disabled=false;signOut.disabled=false;signOut.textContent='Sign out';loadRemembered();notice(message,type)}
 form.addEventListener('submit',event=>event.preventDefault());
 signIn.addEventListener('click',async event=>{
  if(!event.isTrusted||busy||token||!form.reportValidity())return;
@@ -451,7 +510,7 @@ async function checkSession(){
   if(result.code==='TEMPORARY_UNAVAILABLE')throw Error('Temporary unavailable.');
   if(!validSession(result)){showLogin('Your session has ended. Please sign in again.','error');return;}
   expiresAt=result.expiresAt;const wasHidden=$('employeePanel').hidden;showHome(result.user);if(wasHidden)notice('Session verified.','success');
- }catch(e){if(token===current&&!signingOut){clearIdentity();$('employeePanel').hidden=true;notice('Unable to verify your session. Reconnecting…','error')}}finally{if(token===current)checking=false}
+ }catch(e){if(token===current&&!signingOut){entrySessionUnavailable();clearIdentity();$('employeePanel').hidden=true;notice('Unable to verify your session. Reconnecting…','error')}}finally{if(token===current)checking=false}
 }
 forgot.addEventListener('click',async event=>{
  if(!event.isTrusted||token||busy)return;
@@ -467,7 +526,7 @@ change.addEventListener('click',async event=>{
 signOut.addEventListener('click',async event=>{
  if(!event.isTrusted||signingOut)return;
  if(!token){showLogin();return}
- const current=token;signingOut=true;logoutPending=true;stopTimer();signOut.disabled=true;change.disabled=true;signOut.textContent='Signing out…';
+ const current=token;entryClose();signingOut=true;logoutPending=true;stopTimer();signOut.disabled=true;change.disabled=true;signOut.textContent='Signing out…';
  try{const result=await call('logout',[current]);if(!result.success)throw Error('Logout failed.');showLogin('You have been signed out.','success')
   // Verify a revoked token as a test-only action; never retain it in browser storage.
   if(testMode){try{const revoked=await call('session',[current]);$('diagnosticResult').textContent+='\n'+(revoked.success===false&&revoked.code==='AUTH_REQUIRED'?'PASS — Revoked session rejected':'FAIL — Revocation check')}catch(e){$('diagnosticResult').textContent+='\nFAIL — Revocation check'}}
@@ -488,12 +547,580 @@ if(testMode){
    ['Malformed v2 login rejected',()=>rpc('login',[{bad:true},'not-a-password']),r=>r.error===true&&r.result===null],
    ['Unknown session rejected',()=>rpc('session',[badToken]),r=>!r.error&&r.result&&r.result.success===false&&r.result.code==='AUTH_REQUIRED'],
    ['Unauthenticated password change rejected',()=>rpc('changePassword',[badToken]),r=>!r.error&&r.result&&r.result.ok===false],
-   ['Transaction write unavailable',()=>rpc('saveEmployeeTransaction',[badToken]),r=>r.error===true&&r.result===null],
+   ['Unapproved legacy transaction action rejected',()=>rpc('saveEmployeeTransaction',[badToken]),r=>r.error===true&&r.result===null],
+   ['Unauthenticated bootstrap rejected',()=>rpc('bootstrap',[badToken]),r=>!r.error&&r.result.code==='AUTH_REQUIRED'],
+   ['Unauthenticated save rejected',()=>rpc('save',[badToken,'00000000-0000-4000-8000-000000000000',{}]),r=>!r.error&&r.result.code==='AUTH_REQUIRED'],
+   ['Unapproved edit action rejected',()=>rpc('edit',[badToken]),r=>r.error===true&&r.result===null],
    ['Invalid login generic failure',()=>rpc('login',['invalid-test-identifier','not-a-password']),r=>!r.error&&r.result&&r.result.success===false&&!r.result.sessionToken]
   ];
   let passed=0;for(const [label,run,valid] of checks){try{if(!valid(await run()))throw Error();lines.push('PASS — '+label);passed++}catch(e){lines.push('FAIL — '+label)}out.textContent=lines.join('\n')}
   out.textContent+='\n\n'+passed+'/'+checks.length+' passed';button.disabled=false;signIn.disabled=false;forgot.disabled=false;
  })
 }
+
+const employeePanel=$('employeePanel');
+const currentSession=()=>token;
+const customSelects=new Map();
+const colorHex={'Midnight Black':'#003049','Breeze Blue':'#73D2DE','Electric Purple':'#270370','Digital Violet':'#B0A0DA','Vivid Terracotta':'#C4654E','Leaf Green':'#92AB76','Aspen Green':'#416B5C','Garnet Red':'#873A4B'};
+function colorInk(hex){const a=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]>.179?'#000':'#fff'}
+function mountCustomSelects(){
+ for(const select of document.querySelectorAll('#entry select')){
+  const wrap=document.createElement('div'),trigger=document.createElement('button'),list=document.createElement('div');
+  wrap.className='custom-select';trigger.className='select-trigger';trigger.type='button';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-haspopup','listbox');trigger.id=select.id+'Picker';trigger.setAttribute('aria-label',select.previousElementSibling?.textContent.trim()||select.id);
+  list.className='select-options';list.hidden=true;list.setAttribute('role','listbox');list.setAttribute('aria-label',trigger.getAttribute('aria-label'));
+  select.after(wrap);wrap.append(trigger,list);select.hidden=true;
+  const label=document.querySelector('label[for="'+select.id+'"]');if(label)label.htmlFor=trigger.id;
+  trigger.addEventListener('click',()=>{for(const [s,w] of customSelects)if(s!==select){w.list.hidden=true;w.trigger.setAttribute('aria-expanded','false')}list.hidden=!list.hidden;trigger.setAttribute('aria-expanded',String(!list.hidden));if(!list.hidden)list.querySelector('button')?.focus()});
+  wrap.addEventListener('keydown',e=>{if(e.key==='Escape'){list.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus()}else if(['ArrowDown','ArrowUp'].includes(e.key)&&!list.hidden){e.preventDefault();const items=[...list.querySelectorAll('button')];let i=items.indexOf(document.activeElement);items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus()}});
+  customSelects.set(select,{trigger,list});refreshCustom(select);
+ }
+}
+function refreshCustom(select){
+ const w=customSelects.get(select);if(!w)return;
+ const selected=select.options[select.selectedIndex];
+ w.trigger.textContent=(selected?.textContent||select.options[0]?.textContent||'Select')+'  ▾';
+ w.trigger.disabled=select.disabled||$('entryFields').disabled;
+ const selectedHex=select.id==='color'?colorHex[select.value]:null;w.trigger.style.background=selectedHex||'';w.trigger.style.color=selectedHex?colorInk(selectedHex):'';
+ const key=Array.from(select.options).map(x=>x.value+'='+x.textContent).join('|');
+ if(w.key!==key){w.key=key;w.list.replaceChildren();for(const opt of select.options){if(!opt.value)continue;const item=document.createElement('button');item.type='button';item.textContent=opt.textContent;item.setAttribute('role','option');item.dataset.value=opt.value;
+  const hex=select.id==='color'?colorHex[opt.value]:null;if(hex){item.style.background=hex;item.style.color=colorInk(hex)}
+  item.addEventListener('click',()=>{select.value=opt.value;w.list.hidden=true;w.trigger.setAttribute('aria-expanded','false');select.dispatchEvent(new Event('change',{bubbles:true}));w.trigger.focus()});w.list.append(item)}}
+ for(const item of w.list.children)item.setAttribute('aria-selected',String(item.dataset.value===select.value));
+ if(w.trigger.disabled){w.list.hidden=true;w.trigger.setAttribute('aria-expanded','false')}
+}
+function syncCustomSelects(){for(const select of customSelects.keys())refreshCustom(select)}
+mountCustomSelects();
+  /* Stage 4.2 - TEST only. No transaction data is stored in browser storage.
+     The only retained item is the opaque request ID, scoped to the signed-in BR/region. */
+  const entryEl = id => document.getElementById(id);
+  const entryForm = entryEl('form');
+  const entryPage = entryEl('entry');
+  const homePage = entryEl('employeeHome');
+  let entryUserKey = '';
+  let entryGeneration = 0;
+  let entryConfig = null;
+  let entryPending = '';
+  let entryReady = false;
+  let entryBusy = false;
+  let entryRetryAction = null;
+  let entrySessionInterrupted = false;
+  let entrySaving = false;
+  // A two-minute, memory-only bootstrap cache. Never stores transactions or serials.
+  // Every serial check and save still reauthorizes and validates on the server.
+  const ENTRY_BOOTSTRAP_TTL = 120000;
+  let bootstrapCache = null, bootstrapFlight = null;
+  function bootstrapDayKey() {
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  }
+  function discardBootstrap() {bootstrapCache=null;bootstrapFlight=null;}
+  function validBootstrap(result, owner) {
+    return !!(result && result.ok && result.employee && entryOwner(result.employee)===owner &&
+      /^\d{4}-\d{2}-\d{2}$/.test(result.today) && Array.isArray(result.sites) &&
+      Array.isArray(result.deviceCatalog) && Array.isArray(result.shifts) &&
+      Array.isArray(result.consumerTypes) && Array.isArray(result.trialCustomerTypes) &&
+      typeof result.serialNumberRequired==='boolean');
+  }
+  function getEntryBootstrap() {
+    const token=currentSession(), owner=entryUserKey, day=bootstrapDayKey();
+    if(bootstrapCache && bootstrapCache.token===token && bootstrapCache.owner===owner &&
+       bootstrapCache.day===day && Date.now()<bootstrapCache.expires) return Promise.resolve(bootstrapCache.value);
+    if(bootstrapFlight && bootstrapFlight.token===token && bootstrapFlight.owner===owner && bootstrapFlight.day===day)
+      return bootstrapFlight.promise;
+    const flight={token,owner,day,promise:null}; bootstrapFlight=flight;
+    flight.promise=entryRPC('bootstrap',token,[]).then(result=>{
+      if(bootstrapFlight===flight && currentSession()===token && entryUserKey===owner &&
+         navigator.onLine && !signingOut && day===bootstrapDayKey() && validBootstrap(result,owner)) {
+        bootstrapCache={token,owner,day,expires:Date.now()+ENTRY_BOOTSTRAP_TTL,value:result};
+      }
+      return result;
+    }).finally(()=>{if(bootstrapFlight===flight)bootstrapFlight=null;});
+    return flight.promise;
+  }
+  function prefetchEntryBootstrap() {
+    if(currentSession() && entryUserKey && !signingOut && navigator.onLine)
+      getEntryBootstrap().catch(()=>{}); // A failed prefetch never prevents normal retry.
+  }
+
+  function entryOwner(user) {
+    return encodeURIComponent(String(user.region || '').toLowerCase()) + ':' +
+      encodeURIComponent(String(user.brId || '').toLowerCase());
+  }
+  function receiptPrefix() {
+    return 'SALES_TRACKER_TEST_V8_RECEIPT:' + entryUserKey + ':';
+  }
+  function entryUUID() {
+    if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const a = crypto.getRandomValues(new Uint8Array(16));
+    a[6] = (a[6] & 15) | 64; a[8] = (a[8] & 63) | 128;
+    const h = Array.from(a, x => x.toString(16).padStart(2,'0')).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  function receiptIDs() {
+    const prefix = receiptPrefix(), ids = [];
+    for (let i=0; i<localStorage.length; i++) {
+      const k=localStorage.key(i);
+      if (!k || !k.startsWith(prefix)) continue;
+      const id=k.slice(prefix.length);
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) && localStorage.getItem(k)===id) ids.push(id);
+    }
+    return ids.sort();
+  }
+  function storeReceipt(id) {
+    const k=receiptPrefix()+id;
+    localStorage.setItem(k,id);
+    if (localStorage.getItem(k)!==id) throw new Error('Receipt storage unavailable');
+  }
+  function removeReceipt(id) {
+    localStorage.removeItem(receiptPrefix()+id);
+    if (entryPending===id) entryPending='';
+  }
+  function entryStatus(message, kind, action, caption) {
+    const success=entryEl('entryStatus'), general=entryEl('entryGeneralStatus'), retry=entryEl('entryRetry');
+    // Only confirmed saves use the bottom green notice. Form/connection errors
+    // and receipt recovery remain in the top notice, never repeated below.
+    const saved=kind==='success' && !!message;
+    success.textContent=saved?message:'';
+    success.hidden=!saved;
+    success.className='entry-feedback'+(saved?' success':'');
+    general.textContent=!saved?(message||''):'';
+    general.hidden=saved||!message;
+    general.className='entry-feedback'+(!saved&&kind?' '+kind:'');
+    entryEl('submit').hidden=entryForm.hidden;
+    entryRetryAction=action || null;
+    retry.hidden=!action;
+    retry.textContent=caption || 'Retry';
+  }
+  function entryOptions(id, label, values) {
+    const blank=new Option(label,'',true,true); blank.disabled=true; blank.hidden=true;
+    const select=entryEl(id); select.replaceChildren(blank);
+    for (const item of values) select.add(new Option(item.label,item.value));
+    refreshCustom(select);
+  }
+  function entryRadio(name) {
+    const selected=entryForm.querySelector('input[name="'+name+'"]:checked');
+    return selected ? selected.value : '';
+  }
+  function entryColors() {
+    const model=entryEl('model').value;
+    const list=(entryConfig ? entryConfig.deviceCatalog : []).filter(x=>x.model===model);
+    entryOptions('color','Select color',list.map(x=>({label:x.color,value:x.color})));
+  }
+  function entryToggle(section, show, ids) {
+    entryEl(section).hidden=!show;
+    ids.forEach(id=>{
+      const el=entryEl(id);
+      el.disabled=!show;
+      el.required=show && (id!=='serial' || !!(entryConfig && entryConfig.serialNumberRequired));
+      if (!show) el.value='';
+    });
+  }
+  /* Stage 4.3: Serial preflight and GS1 Data Matrix photo scanner.
+     No draft, photo, or decoded barcode is persisted in browser storage. */
+  let serialVersion=0, serialTimer=null, serialState='idle', serialGTIN='', serialVerifiedKey='';
+  let serialRetryAction=null, serialDecoderCancel=null, serialCaptureTicket=null;
+  function serialSelection() {
+    return {model:entryEl('model').value,color:entryEl('color').value};
+  }
+  function serialKey(serial,gtin,selection) {
+    return JSON.stringify([serial,gtin||'',selection.model,selection.color]);
+  }
+  function serialCurrentKey() {
+    return serialKey(entryEl('serial').value.trim(),serialGTIN,serialSelection());
+  }
+  function serialCanCheck() {
+    const s=serialSelection();
+    return entryReady && !entryBusy && !entryPage.hidden && !entryForm.hidden &&
+      !employeePanel.hidden && !signingOut && !!currentSession() && navigator.onLine &&
+      entryRadio('sold')==='Yes' && !!s.model && !!s.color;
+  }
+  function serialErrorMessage(result, fallback) {
+    const info=result&&result.code==='DUPLICATE_SERIAL'&&result.previousSale;
+    if(info) return [
+      'This device has already been sold.',
+      'Sold by: '+(info.brName||'Unknown'),
+      'Sale date: '+(info.saleDate||'Unknown')
+    ].join('\n');
+    return result&&result.message||fallback||'Unable to verify serial number. Please retry.';
+  }
+  function serialStatus(message,kind,retry) {
+    const el=entryEl('scanSerialStatus');
+    serialRetryAction=retry||null;
+    entryEl('serialRetry').hidden=!retry;
+    // Keep the previous red notice while the replacement is being verified.
+    // The next definitive response replaces it; no duplicate footer error.
+    if(!kind && message && el.dataset.state==='error' && !el.hidden)return;
+    el.textContent=message||'';
+    el.hidden=!message;
+    el.dataset.state=kind||'';
+  }
+  function serialReset(keepError=false) {
+    serialVersion++;
+    if(serialTimer!==null)clearTimeout(serialTimer);
+    serialTimer=null;
+    const cancel=serialDecoderCancel; serialDecoderCancel=null;
+    if(cancel)cancel();
+    serialState='idle'; serialGTIN=''; serialVerifiedKey=''; serialCaptureTicket=null;
+    if(keepError&&entryEl('scanSerialStatus').dataset.state==='error'){
+      serialRetryAction=null;entryEl('serialRetry').hidden=true;
+    }else serialStatus('');
+  }
+  function serialAllowsSubmit() {
+    if(entryRadio('sold')!=='Yes')return true;
+    const value=entryEl('serial').value.trim();
+    if(!value)return !(entryConfig&&entryConfig.serialNumberRequired)&&serialState==='idle';
+    return serialState==='valid' && serialVerifiedKey===serialCurrentKey();
+  }
+  function serialControls() {
+    if(entryRadio('sold')!=='Yes' &&
+        (serialState!=='idle'||serialGTIN||serialCaptureTicket||!entryEl('scanSerialStatus').hidden))serialReset();
+    entryEl('scanSerialButton').disabled=true;
+    entryEl('serialRetry').disabled=!serialCanCheck() || serialState==='scanning' || serialState==='checking';
+  }
+  function serialManualChanged() {
+    // Direct input is deliberately treated as manual, even after a previous scan.
+    serialReset(true);
+    const serial=entryEl('serial').value.trim();
+    if(!serial || !serialCanCheck()){updateEntry();return;}
+    const version=serialVersion;
+    serialState='waiting';
+    serialStatus('Checking serial number…','');
+    updateEntry();
+    serialTimer=setTimeout(()=>{
+      serialTimer=null;
+      if(version===serialVersion)validateSerialCandidate(serial,'',version,false);
+    },650);
+  }
+  function serialManualBlur() {
+    if(serialState!=='waiting' || serialTimer===null)return;
+    clearTimeout(serialTimer);serialTimer=null;
+    validateSerialCandidate(entryEl('serial').value.trim(),'',
+      serialVersion,false);
+  }
+  function serialSelectionChanged() {
+    // A scanned serial must not silently become a manual serial if the model
+    // or color is changed. Require re-scan or an explicit manual entry.
+    if(serialGTIN || serialState==='scanning')entryEl('serial').value='';
+    serialManualChanged();
+  }
+  function serialRetryReceiptIfNeeded(result) {
+    if(result&&result.code==='DUPLICATE_SERIAL'&&entryPending)
+      entryStatus('A previous submission is still pending. Check its result before trying again.','error',verifyEntryReceipt,'Check submission');
+  }
+  async function validateSerialCandidate(serial,gtin,version,isScan) {
+    if(version!==serialVersion || !serialCanCheck())return;
+    if(!serial || (!isScan&&entryEl('serial').value.trim()!==serial))return;
+    const selection=serialSelection(),token=currentSession(),generation=entryGeneration;
+    const stillCurrent=()=>version===serialVersion&&entryCurrent(generation,token)&&serialCanCheck()&&
+      selection.model===entryEl('model').value&&selection.color===entryEl('color').value&&
+      (isScan||entryEl('serial').value.trim()===serial);
+    const retry=()=>{if(stillCurrent())validateSerialCandidate(serial,gtin,version,isScan);};
+    serialState='checking';serialVerifiedKey='';
+    // Keep the scan association (even before acceptance) to invalidate it if
+    // the user changes the selection during the asynchronous preflight.
+    serialGTIN=gtin||'';
+    serialStatus('Checking serial number…','');
+    updateEntry();
+    try {
+      const request={serialNumber:serial,deviceModel:selection.model,color:selection.color};
+      if(gtin)request.scannedGTIN=gtin;
+      const result=await entryRPC('serial',token,[request]);
+      if(!stillCurrent())return;
+      if(entryAuthError(result))return;
+      if(!result || !result.ok) {
+        serialState='invalid';serialVerifiedKey='';
+        if(isScan)entryEl('serial').value='';
+        serialStatus(serialErrorMessage(result),'error',
+          !result||result.retryable||result.code==='REQUEST_FAILED'?retry:null);
+        serialRetryReceiptIfNeeded(result);
+        return;
+      }
+      if(result.serialNumber!==serial || result.validationMode!==(isScan?'scan':'manual') ||
+          result.modelColorVerified!==isScan) {
+        serialState='invalid';
+        serialStatus('Serial verification response was incomplete. Please retry.','error',retry);
+        return;
+      }
+      if(isScan)entryEl('serial').value=serial;
+      serialVerifiedKey=serialKey(serial,gtin,selection);
+      serialState='valid';
+      serialStatus('Serial number verified','success');
+    } catch(e) {
+      if(stillCurrent()){
+        serialState='invalid';serialVerifiedKey='';
+        serialStatus('Unable to check the serial number. Check your connection and retry.','error',retry);
+      }
+    } finally {
+      if(version===serialVersion)updateEntry();
+    }
+  }
+  function serialRejectAtSave(result) {
+    if(!result||!['DUPLICATE_SERIAL','INVALID_GTIN','UNKNOWN_GTIN','DEVICE_MISMATCH','SERIAL_REQUIRED'].includes(result.code))return;
+    if(serialGTIN)entryEl('serial').value='';
+    serialReset();serialState='invalid';
+    serialStatus(serialErrorMessage(result),'error');
+  }
+  function updateEntry() {
+    const sold=entryRadio('sold'), trial=entryRadio('trial');
+    entryToggle('saleFields',sold==='Yes',['consumer','model','color','serial']);
+    entryToggle('trialFields',trial==='Yes',['trialType']);
+    serialControls();
+    entryEl('entryFields').disabled=!entryReady || entryBusy;
+    entryEl('submit').textContent=entrySaving?'Saving...':'Submit';
+    entryEl('submit').dataset.saving=String(entrySaving);
+    entryEl('submit').hidden=entryForm.hidden;
+    entryEl('unicode').value=entryEl('pos').value;
+    const active=(sold==='Yes'||trial==='Yes') && !!sold && !!trial;
+    syncCustomSelects();
+    const dateValue=entryEl('date').value;entryEl('dateDisplay').textContent=dateValue?dateValue.split('-').reverse().join('/'):' ';
+    const fieldsComplete=entryReady && !entryBusy && entryForm.checkValidity();
+    const noActivity=sold==='No'&&trial==='No';
+    entryEl('submit').disabled=!(fieldsComplete && active && serialAllowsSubmit() && navigator.onLine);
+    entryEl('hint').hidden=!entryReady || entryBusy || entrySaving || entryForm.hidden || (fieldsComplete && !noActivity);
+    entryEl('hint').textContent=noActivity?'Select at least one activity to enable submission.':'Complete all required fields to enable submission.';
+  }
+  function clearEntryForm() {
+    serialReset();
+    entryForm.reset();
+    // Reset the old selections even if a browser has restored them.
+    for (const id of ['date','shift','pos','unicode','consumer','model','serial','trialType']) entryEl(id).value='';
+    for (const el of entryForm.querySelectorAll('input[type=radio]')) el.checked=false;
+    entryColors();
+    entryEl('msg').textContent='';
+    updateEntry();
+  }
+  function entryClose() {
+    entryGeneration++;
+    entryReady=false; entryBusy=false; entrySaving=false; entryConfig=null; entryPending='';
+    entryForm.hidden=true; clearEntryForm();
+    for (const [id,label] of [['shift','Select shift'],['pos','Select POS'],['consumer','Select consumer & sale type'],['model','Select model'],['trialType','Select type']]) entryOptions(id,label,[]);
+    entryEl('date').removeAttribute('max');
+    entryStatus('');
+    entryPage.hidden=true; homePage.hidden=false;
+  }
+  function clearEntrySession() {
+    discardBootstrap();
+    entryClose();
+    entryUserKey='';
+    entrySessionInterrupted=false;
+  }
+  function entrySessionVerified(user) {
+    const owner=entryOwner(user);
+    if (entryUserKey && owner!==entryUserKey) {discardBootstrap();entryClose();}
+    entryUserKey=owner;
+    if(entryPage.hidden) prefetchEntryBootstrap();
+    if (entrySessionInterrupted) {
+      entrySessionInterrupted=false;
+      if (!entryPage.hidden) window.setTimeout(()=>{if (currentSession() && !employeePanel.hidden && !entryPage.hidden) loadEntry();},0);
+    }
+  }
+  function entrySessionUnavailable() {
+    discardBootstrap();
+    if (entryPage.hidden) return;
+    entryGeneration++; entryReady=false; entryBusy=false; entrySaving=false; entryConfig=null;
+    entryForm.hidden=true; clearEntryForm(); entrySessionInterrupted=true;
+  }
+  function entryCurrent(generation, token) {
+    return entryGeneration===generation && currentSession()===token && !entryPage.hidden;
+  }
+  function entryRPC(method, sessionRef, args) {
+    if(!['bootstrap','serial','save','receipt'].includes(method))return Promise.reject(new Error('Unsupported action'));
+    return call(method,[sessionRef,...args]);
+  }
+  function entryAuthError(result) {
+    if (result && result.code==='AUTH_REQUIRED') {showLogin('Your session has ended. Please sign in again.','error'); return true;}
+    return false;
+  }
+  function currentReceipts() {
+    try {return receiptIDs();} catch(e) {
+      entryReady=false; entryForm.hidden=true;
+      clearEntryForm();
+      entryStatus('Browser storage is unavailable. To prevent duplicate submissions, saving is blocked. Enable storage and retry.','error',loadEntry,'Retry');
+      return null;
+    }
+  }
+  function enableEntry(message, kind) {
+    entryReady=true; entryBusy=false; entrySaving=false; entryForm.hidden=false;
+    entryStatus(message || '',kind || '');
+    updateEntry();
+  }
+  function configureEntry(result) {
+    entryConfig=result;
+    entryEl('date').max=result.today;
+    entryOptions('shift','Select shift',result.shifts.map(x=>({label:x,value:x})));
+    entryOptions('pos','Select POS',result.sites.map(x=>({label:x.name,value:x.unicode})));
+    entryOptions('consumer','Select consumer & sale type',result.consumerTypes.map(x=>({label:x,value:x})));
+    const models=[...new Set(result.deviceCatalog.map(x=>x.model))];
+    entryOptions('model','Select model',models.map(x=>({label:x,value:x})));
+    entryOptions('trialType','Select type',result.trialCustomerTypes.map(x=>({label:x,value:x})));
+    entryEl('serialRule').textContent=result.serialNumberRequired?'*':'(Optional)';
+    entryEl('serialRule').className=result.serialNumberRequired?'required':'muted';
+    clearEntryForm();
+  }
+  async function loadEntry() {
+    if (!currentSession() || signingOut || entryPage.hidden || employeePanel.hidden) return;
+    const generation=++entryGeneration, token=currentSession();
+    entryReady=false; entryBusy=true; entrySaving=false; entryConfig=null; entryPending='';
+    // Show the normal form immediately, but lock it until the verified options arrive.
+    entryForm.hidden=false; clearEntryForm();
+    if (!navigator.onLine) {entryOffline(); return;}
+    entryStatus('Loading transaction options…');
+    try {
+      const result=await getEntryBootstrap();
+      if (!entryCurrent(generation,token)) return;
+      entryBusy=false;
+      if (entryAuthError(result)) return;
+      if (!result || !result.ok) {
+        entryStatus(result && result.message || 'Unable to load transaction options.','error',loadEntry,'Retry'); return;
+      }
+      if (!validBootstrap(result,entryUserKey)) {
+        entryStatus('Transaction configuration is unavailable.','error',loadEntry,'Retry'); return;
+      }
+      configureEntry(result);
+      const ids=currentReceipts(); if (!ids) return;
+      if (ids.length) {entryPending=ids[0]; await verifyEntryReceipt();}
+      else enableEntry();
+    } catch(e) {
+      if (!entryCurrent(generation,token)) return;
+      entryBusy=false; entryReady=false; entryForm.hidden=true; clearEntryForm();
+      entryStatus('Unable to load transaction options. Check your connection and retry.','error',loadEntry,'Retry');
+    }
+  }
+  function entryStart() {
+    if (!currentSession() || signingOut || employeePanel.hidden) return;
+    homePage.hidden=true; entryPage.hidden=false; notice('');
+    window.scrollTo(0,0);
+    loadEntry();
+  }
+  function entryOffline() {
+    discardBootstrap();
+    if (entryPage.hidden) return;
+    entryGeneration++;
+    entryReady=false; entryBusy=false; entrySaving=false; entryConfig=null; entryForm.hidden=true; clearEntryForm();
+    entryStatus('Connection lost. The form was cleared. Reconnect, then retry. If a submission was in progress, its result will be checked first.','error',loadEntry,'Reconnect');
+  }
+  function waitForReceipt(message) {
+    entryReady=false; entryBusy=false; entrySaving=false; entryForm.hidden=true; clearEntryForm();
+    entryStatus(message,'error',verifyEntryReceipt,'Check submission');
+  }
+  function finishEntryReceipt(id, replayed) {
+    try {removeReceipt(id);} catch(e) {
+      waitForReceipt('The transaction was saved, but the local receipt could not be cleared. Check the submission before continuing.'); return;
+    }
+    const retainedPOS=entryEl('pos').value;
+    clearEntryForm();
+    if(retainedPOS)entryEl('pos').value=retainedPOS;
+    syncCustomSelects();
+    const msg=replayed?'Your earlier submission was saved. No additional transaction was created.':'Transaction saved successfully.';
+    const ids=currentReceipts(); if (!ids) return;
+    if (ids.length) {
+      entryPending=ids[0];
+      waitForReceipt(msg+' Another pending submission must be checked.'); return;
+    }
+    enableEntry(msg,'success');
+    const feedback=entryEl('entryStatus');
+    if(typeof feedback.scrollIntoView==='function') feedback.scrollIntoView({block:'nearest'});
+  }
+  async function verifyEntryReceipt() {
+    if (!entryPending || !entryConfig) {loadEntry(); return;}
+    if (!navigator.onLine) {entryOffline();return;}
+    if (entryBusy || signingOut || !currentSession() || employeePanel.hidden) return;
+    const generation=++entryGeneration, token=currentSession(), id=entryPending;
+    entryReady=false; entryBusy=true; entrySaving=false; entryForm.hidden=true; clearEntryForm();
+    entryStatus('Checking the previous submission…');
+    try {
+      const result=await entryRPC('receipt',token,[id]);
+      if (!entryCurrent(generation,token)) return;
+      entryBusy=false;
+      if (entryAuthError(result)) return;
+      if (result && result.ok && result.committed===true && result.transaction) {
+        finishEntryReceipt(id,true); return;
+      }
+      if (result && result.ok && result.committed===false) {
+        // A late original write might still succeed. Re-entry uses the original ID,
+        // so even a delayed commit cannot create a duplicate of that request.
+        enableEntry('No saved transaction was found for your previous submission. Re-enter that transaction and submit; the same request ID will be used.','error');
+        return;
+      }
+      waitForReceipt('Could not confirm the previous submission. Check it again before submitting another transaction.');
+    } catch(e) {
+      if (!entryCurrent(generation,token)) return;
+      waitForReceipt('Could not confirm the previous submission. Check your connection and try again.');
+    }
+  }
+  function entryPayload() {
+    const payload={transactionDate:entryEl('date').value,unicode:entryEl('pos').value,shift:entryEl('shift').value,
+      deviceSold:entryRadio('sold'),deviceModel:entryEl('model').value,color:entryEl('color').value,
+      consumerType:entryEl('consumer').value,serialNumber:entryEl('serial').value.trim(),
+      guidedTrial:entryRadio('trial'),trialCustomerType:entryEl('trialType').value};
+    if(payload.deviceSold==='Yes'&&serialGTIN&&serialAllowsSubmit())payload.scannedGTIN=serialGTIN;
+    return payload;
+  }
+  async function submitEntry(event) {
+    event.preventDefault();
+    if (!entryReady || entryBusy || signingOut || !currentSession() || employeePanel.hidden || entryEl('submit').disabled) return;
+    if (!navigator.onLine) {entryOffline();return;}
+    if (!entryForm.checkValidity() || !serialAllowsSubmit()) return;
+    const existing=currentReceipts(); if (!existing) return;
+    if (!entryPending && existing.length) {
+      entryPending=existing[0]; waitForReceipt('A previous submission must be checked before sending another transaction.'); return;
+    }
+    // Reconcile a receipt cleared in a different tab without creating a fresh ID.
+    const retrying=!!entryPending;
+    let id=entryPending;
+    try {if (!id) id=entryUUID(); storeReceipt(id);}
+    catch(e) {entryStatus('Unable to store the request receipt. Nothing was submitted.','error');return;}
+    entryPending=id;
+    const generation=++entryGeneration, token=currentSession(), payload=entryPayload();
+    entryReady=false; entryBusy=true; entrySaving=true;
+    // Freeze the visible form and button; do not hide it while saving.
+    // The request receipt still protects uncertain responses and duplicate submits.
+    entryStatus('');
+    updateEntry();
+    try {
+      const result=await entryRPC('save',token,[id,payload]);
+      if (!entryCurrent(generation,token)) return;
+      entryBusy=false;
+      if (entryAuthError(result)) return;
+      if (result && result.ok && result.transaction) {
+        finishEntryReceipt(id,!!result.replayed); return;
+      }
+      const definite=['INVALID_INPUT','INVALID_DATE','FUTURE_DATE','INVALID_SITE','INVALID_DEVICE','SERIAL_REQUIRED','DUPLICATE_SERIAL','INVALID_GTIN','UNKNOWN_GTIN','DEVICE_MISMATCH','CONFIGURATION_ERROR','INVALID_REQUEST_ID','NOT_FOUND','TEST_ONLY'];
+      if (!retrying && result && definite.includes(result.code)) {
+        try {removeReceipt(id);} catch(e) {waitForReceipt('Unable to clear the request receipt. Check submission before retrying.');return;}
+        const serialFailure=['DUPLICATE_SERIAL','INVALID_GTIN','UNKNOWN_GTIN','DEVICE_MISMATCH','SERIAL_REQUIRED'].includes(result.code);
+        if(serialFailure){
+          serialRejectAtSave(result);
+          enableEntry();
+        }else enableEntry(result.message || 'Transaction was not saved. Please check the values.','error');
+        const feedback=entryEl(serialFailure?'scanSerialStatus':'entryGeneralStatus');
+        if(typeof feedback.scrollIntoView==='function') feedback.scrollIntoView({block:'nearest'});
+        return;
+      }
+      waitForReceipt((result && result.message ? result.message+' ' : '')+'Check the submission before trying again.');
+    } catch(e) {
+      if (!entryCurrent(generation,token)) return;
+      waitForReceipt('Connection lost or response not received. Check the submission before trying again.');
+    }
+  }
+
+  entryEl('newTransactionButton').addEventListener('click',entryStart);
+  entryEl('entryHome').addEventListener('click',()=>{
+    if (entryBusy) return;
+    entryClose(); prefetchEntryBootstrap(); window.scrollTo(0,0);
+  });
+  entryEl('entryRetry').addEventListener('click',()=>{if (!entryBusy && entryRetryAction) entryRetryAction();});
+  entryEl('model').addEventListener('change',()=>{entryColors();serialSelectionChanged();});
+  entryEl('color').addEventListener('change',serialSelectionChanged);
+  entryEl('serial').addEventListener('input',serialManualChanged);
+  entryEl('serial').addEventListener('blur',serialManualBlur);
+  entryEl('serialRetry').addEventListener('click',()=>{if(serialRetryAction&&serialCanCheck())serialRetryAction();});
+  entryForm.addEventListener('input',()=>{if(!entryEl('entryStatus').hidden)entryStatus('');updateEntry();});
+  entryForm.addEventListener('change',updateEntry);
+  entryForm.addEventListener('submit',submitEntry);
+  window.addEventListener('offline',entryOffline);
+  window.addEventListener('online',()=>{if(!entryPage.hidden && !entryReady && !entryBusy && !entryConfig && currentSession() && !employeePanel.hidden) loadEntry();});
+  updateEntry();
+
+
 showLogin();
 </script></body></html>
