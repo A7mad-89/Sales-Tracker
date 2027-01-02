@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KWP8OPMPSDf/cBokonAsZx4K3pY5Je4ci2iFI+aluPQ='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EvP1MyGsPkocKXZv2F99yEkdSqGGw/QBHiOr4zPuPsU='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <title>Performance Dashboard - NE</title>
@@ -24,6 +24,24 @@ button{font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.6;cu
 :root[data-theme=dark] .primary,:root[data-theme=dark] .mark{color:#0f252a}
 .status{margin:12px 0 0;min-height:1.6em;font-size:14px;color:var(--error);overflow-wrap:anywhere}.note{font-size:13px;color:var(--muted);margin:20px 0 0}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:24px 0;align-items:baseline}dt{color:var(--muted)}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:650}footer{text-align:center;color:var(--muted);font-size:13px;padding:10px} [hidden]{display:none!important}
+#workspace{color-scheme:dark;--bg:#11131e;--surface:#20232e;--ink:#f5f4fa;--muted:#b9bbcf;--line:#62657b;--accent:#c6b2ff}html[data-theme=light] #workspace{color-scheme:light;--bg:#f3f4f9;--surface:#fff;--ink:#20243a;--muted:#50576d;--line:#929bb0;--accent:#6846b7}#workspace *{box-sizing:border-box}#workspace{margin:0;font:15px system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 85% 0%,#7962a522,transparent 55%),var(--bg);min-height:100vh}#workspace header{padding:18px max(16px,calc((100% - 1040px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface)}#workspace main{max-width:1080px;margin:28px auto;padding:0 18px}#workspace h1{font-size:30px;margin:8px 0}#workspace h2{font-size:20px}#workspace p,#workspace small{color:var(--muted)}#workspace button,#workspace select,#workspace input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px;min-height:44px}#workspace button{cursor:pointer}#workspace button:focus-visible,#workspace select:focus-visible,#workspace input:focus-visible{outline:2px solid var(--accent)}#workspace .tag{font-size:12px;color:var(--accent)}#workspace .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#workspace .tile{text-align:left;min-height:180px;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(145deg,#414654,#20232e);border-color:#73798b}#workspace .tile:nth-child(2){background:linear-gradient(145deg,#29486d,#19283e);border-color:#597da8}#workspace .tile:nth-child(3){background:linear-gradient(145deg,#653b57,#302338);border-color:#a56d94}#workspace .tile strong{font-size:23px}#workspace .tile span{font-size:28px}#workspace .tile small{color:#e0dfea}html[data-theme=light] #workspace .tile{background:linear-gradient(145deg,#dce0e9,#f7f8fc)}html[data-theme=light] #workspace .tile:nth-child(2){background:linear-gradient(145deg,#c7def9,#eff6ff)}html[data-theme=light] #workspace .tile:nth-child(3){background:linear-gradient(145deg,#f2cde2,#fff3f9)}html[data-theme=light] #workspace .tile small{color:#41495e}#workspace .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0}#workspace .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}#workspace label{display:grid;gap:6px;font-weight:600;font-size:13px}#workspace select,#workspace input{width:100%}#workspace .metric strong{font-size:34px;display:block;margin:10px 0}#workspace .metric h3{margin:0;color:var(--accent)}#workspace .line{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}#workspace .back{background:none;border:0;color:var(--accent);text-decoration:underline}#workspace .back span{font-size:28px}#workspace .legend{display:flex;gap:15px;flex-wrap:wrap}#workspace .legend span:before{content:"";display:inline-block;width:12px;height:12px;background:var(--c);margin-right:6px;border-radius:3px}#workspace svg{width:100%;height:auto;display:block}#workspace fieldset{border:1px solid var(--line);border-radius:10px}#workspace fieldset label{display:flex;align-items:center;gap:8px}#workspace fieldset input{width:auto;min-height:0}#workspace .note{font-size:13px}#workspace [hidden]{display:none!important}@media(max-width:650px){#workspace .grid{grid-template-columns:1fr}#workspace .tile{min-height:130px}#workspace h1{font-size:25px}#workspace .panel{padding:15px}}#workspace .tile-icon svg{width:32px;height:32px}#workspace .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}#workspace .metric-grid .panel{margin:0;min-width:0}#workspace .mgm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}#workspace .mgm-layout svg{max-width:280px;margin:auto}#workspace .mgm-label{display:flex;align-items:center;gap:8px}#workspace .mgm-dot{width:12px;height:12px;border-radius:3px;flex:none}#workspace .mgm-value{color:var(--accent);font-weight:700}@media(max-width:650px){#workspace .metric-grid{gap:8px}#workspace .metric-grid .panel{padding:10px}#workspace .metric-grid h3{font-size:15px}#workspace .metric-grid .line{font-size:12px;overflow-wrap:anywhere}#workspace .mgm-layout{grid-template-columns:1fr}}#workspace .compare-options{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}#workspace #bars{overflow-x:auto}
+body[data-authenticated="true"]{padding:0;display:block}
+body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body[data-authenticated="true"]>footer{display:none}
+#workspace{width:100%;min-height:100vh}
+#workspace header{max-width:none;width:100%;margin:0;color:var(--ink)}
+#workspace main{width:auto;max-width:1080px;margin:28px auto;padding:0 18px}
+#workspace .workspace-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#workspace label{margin:0;color:var(--ink)}
+#workspace p{margin:8px 0 16px;line-height:1.5}
+#workspace .tile{color:var(--ink)}
+#workspace .back{font-weight:650}
+#workspace .status{color:var(--muted);margin-top:0}
+#workspace .panel .unavailable{color:var(--muted);font-size:14px;padding:14px 0}
+#workspace .workspace-identity{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#workspace .workspace-brand{min-width:0}
+#workspace .panel input:disabled,#workspace .panel select:disabled{opacity:.75;cursor:not-allowed}
+#workspace .workspace-actions button{white-space:nowrap}
+@media(max-width:650px){#workspace header{align-items:flex-start;flex-wrap:wrap}#workspace .workspace-actions{justify-content:flex-start}#workspace .workspace-actions button{min-height:40px;padding:8px}#workspace .filters{grid-template-columns:repeat(2,minmax(0,1fr))}#workspace .filters fieldset{min-width:0;grid-column:1 / -1}#workspace .metric-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -41,16 +59,15 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:24px 0;align-item
 </form>
 <p class="note">Authorized accounts only · TEST environment</p>
 </section>
-<section id="sessionPanel" class="card" hidden>
-<div class="mark" aria-hidden="true">NE</div>
-<h1>Performance Dashboard - NE</h1>
-<p>Signed in successfully. Performance modules are not available in this authentication test.</p>
-<dl><dt>Account</dt><dd id="account"></dd><dt>Access</dt><dd id="role"></dd><dt>Region</dt><dd id="regions"></dd></dl>
-<button id="logout" class="primary" type="button">Sign out</button>
-<div id="sessionStatus" class="status" role="status" aria-live="polite"></div>
-</section>
+
 </main>
 <footer>North East · Hail &amp; Qassim</footer>
+<div id="workspace" hidden><header><div><b>Performance Dashboard - NE</b><div class="tag">North East · Hail &amp; Qassim</div><div id="workspaceIdentity" class="workspace-identity"></div></div><div class="workspace-actions"><button id="workspaceTheme" aria-label="Switch theme">Light mode</button><button id="workspaceLogout">Sign out</button></div></header><main><section id="home"><div class="tag">PERFORMANCE WORKSPACE</div><h1>Performance Dashboard - NE</h1><p id="month"></p><div class="grid"><button class="tile" data-page="team"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="8" r="5"/><circle cx="5" cy="11" r="4"/><circle cx="27" cy="11" r="4"/><path d="M7 28v-6a9 9 0 0 1 18 0v6zM0 26v-6a6 6 0 0 1 9-5 12 12 0 0 0-4 11zM32 26h-5a12 12 0 0 0-4-11 6 6 0 0 1 9 5z"/></svg></span><strong>Team Performance</strong><small>Review overall team results →</small></button><button class="tile" data-page="employee"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="9" r="7"/><path d="M3 30v-4a13 13 0 0 1 26 0v4z"/></svg></span><strong>Employee Performance</strong><small>Review individual results →</small></button><button class="tile" data-page="analytics"><span>▥</span><strong>Performance Analytics</strong><small>Compare and explore trends →</small></button></div></section><section id="detail" hidden><button class="back" id="back"><span>←</span> Home</button><h1 id="heading"></h1><p id="period"></p><div class="panel filters"><label>Region<select id="region"><option value="all">All Regions</option><option value="Hail">Hail</option><option value="Qassim">Qassim</option></select></label><label>Date Range<select id="range"><option value="month">This Month</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week">This Week</option><option value="custom">Custom Range</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><label id="employeeLabel">Employee<select id="employee" disabled><option>Available after data integration</option></select></label><fieldset><legend>POS</legend><div id="sites" class="unavailable">Available after data integration</div></fieldset></div><p id="notice" role="status"></p><div id="metrics" class="metric-grid">
+<div class="panel metric"><h3>Total Sales</h3><strong>—</strong></div>
+<div class="panel metric"><h3>Guided Trials</h3><strong>—</strong><div class="line">LAS Guided Trials<span>—</span></div><div class="line">LAU Guided Trials<span>—</span></div></div>
+<div class="panel metric"><h3>LAS Sales</h3><strong>—</strong><div class="line">LAS (Starter Kit)<span>—</span></div><div class="line">LAS (Starter Kit + MGM)<span>—</span></div><div class="line">LAS (Link Device)<span>—</span></div></div>
+<div class="panel metric"><h3>LAU Sales</h3><strong>—</strong><div class="line">LAU (Starter Kit)<span>—</span></div><div class="line">LAU (Link Device)<span>—</span></div></div>
+</div><div id="mgm" class="panel"><h2>MGM Analysis</h2><div class="line">MGM / All LAS Sales<span>—</span></div><div class="line">MGM / LAS Starter Kits<span>—</span></div></div><div id="charts" hidden><div class="panel"><h2>Employee Comparison</h2><fieldset><legend>Select Employees</legend><label><input id="compareAll" type="checkbox" disabled> Select All</label><div id="compareEmployees" class="unavailable">Available after data integration</div></fieldset><p id="compareNotice" role="status"></p><div class="legend"></div><div id="bars" class="unavailable">Performance data not connected.</div></div><div class="panel"><h2>Daily Performance</h2><div class="legend"></div><div id="trend" class="unavailable">Performance data not connected.</div></div></div></section><p class="note">TEST · Performance data integration pending. No sample or live figures are displayed.</p></main></div>
 <script>
 'use strict';
 const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
@@ -71,13 +88,14 @@ function validUser(u){
 }
 function signedOut(message=''){
   token=null;expiresAt=0;clearInterval(checkTimer);checkTimer=null;
-  $('sessionPanel').hidden=true;$('loginPanel').hidden=false;
-  ['account','role','regions','sessionStatus'].forEach(id=>$(id).textContent='');
+  $('workspace').hidden=true;delete document.body.dataset.authenticated;$('loginPanel').hidden=false;
+  $('workspaceIdentity').textContent='';$('notice').textContent=''; resetWorkspace();
   $('password').value='';$('loginStatus').textContent=message;
 }
 function showSession(r){
-  $('account').textContent=r.user.email;$('role').textContent=r.user.role==='ADMIN'?'Admin':'Viewer (read-only)';$('regions').textContent=r.user.regions.join(' · ');
-  $('loginPanel').hidden=true;$('sessionPanel').hidden=false;
+  $('workspaceIdentity').textContent=r.user.email+' · '+(r.user.role==='ADMIN'?'Admin':'Viewer (read-only)');
+  if($('workspace').hidden)resetWorkspace();
+  $('loginPanel').hidden=true;$('workspace').hidden=false;document.body.dataset.authenticated='true';
 }
 $('loginForm').addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;busy=true;$('signin').disabled=true;$('signin').textContent='Signing in…';$('loginStatus').textContent='';
@@ -98,20 +116,47 @@ async function checkSession(){
   try{
     const r=await rpc('session',[current]);if(token!==current)return;
     if(r.success&&validUser(r.user)&&Number.isFinite(r.expiresAt)&&r.expiresAt>Date.now()){expiresAt=r.expiresAt;showSession(r);}
-    else if(r.code==='TEMPORARY_UNAVAILABLE')$('sessionStatus').textContent='Unable to verify session. Retry shortly.';
+    else if(r.code==='TEMPORARY_UNAVAILABLE')$('notice').textContent='Unable to verify session. Retry shortly.';
     else signedOut('Your session ended. Please sign in again.');
-  }catch(e){if(token===current)$('sessionStatus').textContent='Unable to verify session. Retry shortly.';}
+  }catch(e){if(token===current)$('notice').textContent='Unable to verify session. Retry shortly.';}
 }
-$('logout').addEventListener('click',async()=>{
-  if(busy||!token)return;busy=true;$('logout').disabled=true;
+$('workspaceLogout').addEventListener('click',async()=>{
+  if(busy||!token)return;busy=true;$('workspaceLogout').disabled=true;
   const current=token;
   try{const r=await rpc('logout',[current]);signedOut(r.success?'':'Signed out locally; server confirmation unavailable.');}
   catch(e){signedOut('Signed out locally; server confirmation unavailable.');}
-  finally{busy=false;$('logout').disabled=false;}
+  finally{busy=false;$('workspaceLogout').disabled=false;}
 });
-$('theme').addEventListener('click',()=>{
-  const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('theme').textContent=light?'Dark mode':'Light mode';
-});
+function switchTheme(){
+  const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('theme').textContent=$('workspaceTheme').textContent=light?'Dark mode':'Light mode';
+}
+$('theme').addEventListener('click',switchTheme);$('workspaceTheme').addEventListener('click',switchTheme);
+const pageNames={team:'Team Performance',employee:'Employee Performance',analytics:'Performance Analytics'};
+const today=()=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Riyadh'}).format(new Date());
+function shiftDate(value,n){const d=new Date(value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function dates(){
+ const d=today(),range=$('range').value;const custom=range==='custom';$('from').disabled=$('to').disabled=!custom;
+ if(!custom){let a=d,b=d;if(range==='month')a=d.slice(0,7)+'-01';if(range==='yesterday')a=b=shiftDate(d,-1);if(range==='week')a=shiftDate(d,-((new Date(d+'T12:00:00Z').getUTCDay()+1)%7));$('from').value=a;$('to').value=b;} 
+ updatePeriod();
+}
+function updatePeriod(){
+ const a=$('from').value,b=$('to').value,valid=a&&b&&a<=b;
+ $('period').textContent=valid?a+' – '+b:'Select a valid date range';
+ $('notice').textContent=valid?'Performance data integration pending. No figures available.':'From date must not be later than To date.';
+}
+function resetWorkspace(){
+ $('home').hidden=false;$('detail').hidden=true;$('region').value='all';$('range').value='month';dates();
+ $('month').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());
+}
+document.querySelectorAll('#workspace [data-page]').forEach(b=>b.addEventListener('click',()=>{
+ if(!token||Date.now()>=expiresAt){signedOut('Your session ended. Please sign in again.');return;}
+ const page=b.dataset.page;if(!pageNames[page])return;
+ $('home').hidden=true;$('detail').hidden=false;$('heading').textContent=pageNames[page];
+ $('employeeLabel').hidden=page==='team';$('charts').hidden=page!=='analytics';updatePeriod();
+}));
+$('back').addEventListener('click',()=>{$('home').hidden=false;$('detail').hidden=true;});
+$('range').addEventListener('change',dates);['from','to','region'].forEach(id=>$(id).addEventListener('change',updatePeriod));
+
 // Deliberately no localStorage/sessionStorage, no password reset or account selector.
 // A fresh load requires manual sign-in.
 </script>
