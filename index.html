@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-lj1nrBODKUwQcLYcAv2BnuKDYgvyHMseTRxasC4/i3g='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><title>Sales Tracker – TEST</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-JJcdlMDg3+9TvtWovcjTrk0yrdbfXucqfEx+3c4ufcI='; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><title>Sales Tracker – TEST</title><style>
     * {
       box-sizing: border-box;
     }
@@ -342,6 +342,30 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 #scanCancel{width:100%;min-height:48px;border-radius:10px;margin-top:12px;border:1px solid var(--fieldline);background:var(--field);color:var(--ink);font:600 15px system-ui;cursor:pointer}
 #transactionLog .log-card{background:var(--field);border:1px solid var(--fieldline);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
 #transactionLog .log-card h2{font-size:17px;margin:0 0 8px}#transactionLog .log-card p{margin:6px 0;line-height:1.5}#transactionLog .log-nav{display:flex;gap:12px;flex-wrap:wrap}#transactionLog .log-nav button:disabled{opacity:.45}
+
+/* Stage 8: employee dashboard, shared theme, responsive date controls. */
+#dashboard .dash-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+#dashboard .dash-filter>div{min-width:0}
+#dashboard label{margin:0 0 7px}
+#dashboard .dash-date{position:relative;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;min-height:48px;border:1px solid var(--fieldline);border-radius:12px;background:var(--field);overflow:hidden}
+#dashboard .dash-date input{position:absolute;inset:0;width:100%;min-width:0;max-width:100%;height:100%;padding:0;margin:0;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none}
+#dashboard .dash-date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0}
+#dashboard .dash-date output{padding:10px 12px;white-space:nowrap;pointer-events:none;overflow:hidden}
+#dashboard .dash-date:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+#dashboard .dash-filter .submit{margin:0;min-height:48px;padding:10px 22px;box-shadow:none}
+#dashboard .metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 22px}
+#dashboard .metric{min-width:0;margin:0}#dashboard .metric strong{font-size:clamp(36px,5vw,54px)}
+#dashboard .mgm-ratios{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+#dashboard .mgm-ratio{border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+#dashboard .mgm-ratio b{display:block;font-size:26px;margin:8px 0}
+#dashboard .mgm-ratio small{display:block;margin-top:7px}
+#dashboard .mgm-track{background:var(--fieldline);height:9px;border-radius:12px;overflow:hidden;margin:12px 0 8px}
+#dashboard .mgm-fill{height:100%;background:var(--focus);border-radius:12px}
+#dashboard #dashPOS{width:100%;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#dashboard #dashPeriod{font-weight:650;margin-bottom:12px}
+#dashboard #dashStatus{margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:800px){#dashboard .dash-filter{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .metrics{grid-template-columns:1fr}}
+@media(max-width:420px){#dashboard .dash-filter,#dashboard .mgm-ratios{grid-template-columns:1fr}}
 </style></head><body>
 
 <header><div class="brand" id="portalBrand">Sales Tracker</div><div class="nav"><button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button><div id="headerAccountActions" class="header-account-actions" hidden><button class="header-action" id="changePasswordButton" type="button">Change Password</button><button class="header-action signout" id="signOutButton" type="button">Sign out</button></div></div></header><main class="login-mode"><div class="login-card" id="loginCard">
@@ -428,7 +452,7 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 
   </form>
 
-  </div><section id="employeePanel" hidden><div id="employeeHome"><h1>Welcome <span id="welcomeName"></span></h1><div class="homegrid"><button class="tile" type="button" id="newTransactionButton"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><strong>New Transaction</strong><small>Record your daily transactions</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" type="button" id="transactionLogButton"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Transaction Log</strong><small>Review and edit your previous transactions.</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" disabled aria-disabled="true"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-4M12 15V7M17 15V4"/></svg></span><strong>My Dashboard</strong><small>Review your performance</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div><p class="stage-note">My Dashboard will become available in a later TEST stage.</p><details><summary>Account details</summary>
+  </div><section id="employeePanel" hidden><div id="employeeHome"><h1>Welcome <span id="welcomeName"></span></h1><div class="homegrid"><button class="tile" type="button" id="newTransactionButton"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><strong>New Transaction</strong><small>Record your daily transactions</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" type="button" id="transactionLogButton"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Transaction Log</strong><small>Review and edit your previous transactions.</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button><button class="tile" type="button" id="dashboardButton"><span class="tileicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-4M12 15V7M17 15V4"/></svg></span><strong>My Dashboard</strong><small>Review your performance</small><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></button></div><details><summary>Account details</summary>
 
     
 
@@ -463,7 +487,7 @@ body > header .nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justi
 
 
 
-    </details></div><section id="transactionLog" hidden><button class="back" id="logHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label">Home</span></button><h1>Transaction Log</h1><p id="logStatus" role="status" aria-live="polite"></p><div id="logRecords"></div><div class="log-nav"><button class="back" id="logPrevious" type="button" disabled>Previous</button><button class="back" id="logNext" type="button" disabled>Next</button><button class="back" id="logRefresh" type="button">Refresh</button></div></section><section id="entry" hidden><button class="back" id="entryHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label" id="entryBackLabel">Home</span></button><h1 id="entryTitle">New Transaction</h1><div id="entryGeneralStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="back" type="button" id="entryRetry" hidden>Retry</button><form id="form" autocomplete="off" hidden><fieldset id="entryFields" disabled><section class="panel details"><h2>Transaction Details</h2><div class="grid"><div><label for="date">Date <b class="required">*</b></label><div class="date-field"><input type="date" id="date" required><output id="dateDisplay" for="date" aria-hidden="true" data-empty="true">DD/MM/YYYY</output></div></div><div><label for="shift">Shift <b class="required">*</b></label><select id="shift" required><option value="" disabled hidden selected>Select shift</option></select></div><div><label for="pos">POS Name <b class="required">*</b></label><select id="pos" required><option value="" disabled hidden selected>Select POS</option></select></div><div><label for="unicode">Unicode</label><input id="unicode" readonly placeholder="Auto-filled"></div></div></section><div class="split"><section class="panel sale"><h2 id="soldHeading">Device Sold <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="soldHeading"><label><input type="radio" name="sold" value="Yes" required><span>Yes</span></label><label><input type="radio" name="sold" value="No"><span>No</span></label></div><div id="saleFields" hidden style="margin-top:18px" class="grid"><div class="wide"><label for="consumer">Consumer &amp; Sale Type <b class="required">*</b></label><select id="consumer"><option value="" disabled hidden selected>Select consumer &amp; sale type</option></select></div><div><label for="model">Device Model <b class="required">*</b></label><select id="model"><option value="" disabled hidden selected>Select model</option></select></div><div><label for="color">Color <b class="required">*</b></label><select id="color"><option value="" disabled hidden selected>Select color</option></select></div><div class="wide"><label for="serial">Serial Number <span id="serialRule" class="required">*</span></label><div class="serial-scan-row"><input id="serial" maxlength="150" placeholder="Enter serial number" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="scanSerialStatus"><button id="scanSerialButton" type="button" aria-label="Scan device Data Matrix" title="Scan device Data Matrix" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Scan</span></button></div><div id="scanSerialStatus" role="status" aria-live="polite" hidden></div><button class="back" id="serialRetry" type="button" hidden>Retry serial check</button></div></div></section><section class="panel trial"><h2 id="trialHeading">Guided Trial <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="trialHeading"><label><input type="radio" name="trial" value="Yes" required><span>Yes</span></label><label><input type="radio" name="trial" value="No"><span>No</span></label></div><div id="trialFields" hidden style="margin-top:18px"><label for="trialType">Type <b class="required">*</b></label><select id="trialType"><option value="" disabled hidden selected>Select type</option></select></div></section></div><section class="panel" id="editReasonSection" hidden><label for="editReason">Reason for change (optional)</label><input id="editReason" maxlength="500" autocomplete="off" disabled></section></fieldset></form><div class="footer" id="entryFooter"><div id="hint" class="muted">Complete all required fields to enable submission.</div><div id="msg" hidden></div><div id="entryStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="submit" id="submit" type="submit" form="form" disabled>Submit</button></div></section></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><dialog id="scanDialog" aria-labelledby="scanTitle" aria-describedby="scanHelp"><h2 id="scanTitle">Scan Serial Number</h2><p id="scanHelp">Point the rear camera at the square Data Matrix on the device box. Keep it in focus.</p><video id="scanVideo" autoplay muted playsinline webkit-playsinline></video><p id="scanCameraStatus" role="status" aria-live="polite">Starting camera…</p><button id="scanCancel" type="button">Cancel</button></dialog>
+    </details></div><section id="transactionLog" hidden><button class="back" id="logHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label">Home</span></button><h1>Transaction Log</h1><p id="logStatus" role="status" aria-live="polite"></p><div id="logRecords"></div><div class="log-nav"><button class="back" id="logPrevious" type="button" disabled>Previous</button><button class="back" id="logNext" type="button" disabled>Next</button><button class="back" id="logRefresh" type="button">Refresh</button></div></section><section id="dashboard" hidden><button class="back" type="button" id="dashHome"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label">Home</span></button><h1 id="dashTitle"></h1><section class="panel"><div class="dash-filter"><div><label for="dashMonth">Month</label><div class="dash-date"><input type="month" id="dashMonth"><output id="dashMonthDisplay" aria-hidden="true"></output></div></div><div><label for="dashFrom">From</label><div class="dash-date"><input type="date" id="dashFrom" required><output id="dashFromDisplay" aria-hidden="true"></output></div></div><div><label for="dashTo">To</label><div class="dash-date"><input type="date" id="dashTo" required><output id="dashToDisplay" aria-hidden="true"></output></div></div><button id="dashApply" class="submit" type="button">Apply</button></div></section><p id="dashStatus" role="status" aria-live="polite"></p><section id="dashResults" hidden><p id="dashPeriod"></p><div id="dashOverall" class="metrics"></div><section class="panel"><h2>MGM Performance</h2><div id="dashMgm" class="mgm-ratios"></div></section><section class="panel"><h2>Performance by POS</h2><label for="dashPOS">Select POS</label><select id="dashPOS"></select><p id="dashPOSNote" class="muted"></p><div id="dashSiteMetrics" class="metrics"></div><div id="dashSiteMgm" class="mgm-ratios"></div></section></section></section><section id="entry" hidden><button class="back" id="entryHome" type="button"><span class="home-arrow" aria-hidden="true">←</span> <span class="home-label" id="entryBackLabel">Home</span></button><h1 id="entryTitle">New Transaction</h1><div id="entryGeneralStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="back" type="button" id="entryRetry" hidden>Retry</button><form id="form" autocomplete="off" hidden><fieldset id="entryFields" disabled><section class="panel details"><h2>Transaction Details</h2><div class="grid"><div><label for="date">Date <b class="required">*</b></label><div class="date-field"><input type="date" id="date" required><output id="dateDisplay" for="date" aria-hidden="true" data-empty="true">DD/MM/YYYY</output></div></div><div><label for="shift">Shift <b class="required">*</b></label><select id="shift" required><option value="" disabled hidden selected>Select shift</option></select></div><div><label for="pos">POS Name <b class="required">*</b></label><select id="pos" required><option value="" disabled hidden selected>Select POS</option></select></div><div><label for="unicode">Unicode</label><input id="unicode" readonly placeholder="Auto-filled"></div></div></section><div class="split"><section class="panel sale"><h2 id="soldHeading">Device Sold <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="soldHeading"><label><input type="radio" name="sold" value="Yes" required><span>Yes</span></label><label><input type="radio" name="sold" value="No"><span>No</span></label></div><div id="saleFields" hidden style="margin-top:18px" class="grid"><div class="wide"><label for="consumer">Consumer &amp; Sale Type <b class="required">*</b></label><select id="consumer"><option value="" disabled hidden selected>Select consumer &amp; sale type</option></select></div><div><label for="model">Device Model <b class="required">*</b></label><select id="model"><option value="" disabled hidden selected>Select model</option></select></div><div><label for="color">Color <b class="required">*</b></label><select id="color"><option value="" disabled hidden selected>Select color</option></select></div><div class="wide"><label for="serial">Serial Number <span id="serialRule" class="required">*</span></label><div class="serial-scan-row"><input id="serial" maxlength="150" placeholder="Enter serial number" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="scanSerialStatus"><button id="scanSerialButton" type="button" aria-label="Scan device Data Matrix" title="Scan device Data Matrix" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Scan</span></button></div><div id="scanSerialStatus" role="status" aria-live="polite" hidden></div><button class="back" id="serialRetry" type="button" hidden>Retry serial check</button></div></div></section><section class="panel trial"><h2 id="trialHeading">Guided Trial <b class="required">*</b></h2><div class="choices" role="group" aria-labelledby="trialHeading"><label><input type="radio" name="trial" value="Yes" required><span>Yes</span></label><label><input type="radio" name="trial" value="No"><span>No</span></label></div><div id="trialFields" hidden style="margin-top:18px"><label for="trialType">Type <b class="required">*</b></label><select id="trialType"><option value="" disabled hidden selected>Select type</option></select></div></section></div><section class="panel" id="editReasonSection" hidden><label for="editReason">Reason for change (optional)</label><input id="editReason" maxlength="500" autocomplete="off" disabled></section></fieldset></form><div class="footer" id="entryFooter"><div id="hint" class="muted">Complete all required fields to enable submission.</div><div id="msg" hidden></div><div id="entryStatus" role="status" aria-live="polite" aria-atomic="true" class="entry-feedback" hidden></div><button class="submit" id="submit" type="submit" form="form" disabled>Submit</button></div></section></section><p id="notice" class="notice" role="status" aria-live="polite" hidden></p><section id="diagnostics" hidden><h2>TEST connection checks</h2><button type="button" id="runDiagnostics">Run checks</button><pre id="diagnosticResult" role="status">Not tested</pre></section></main><dialog id="scanDialog" aria-labelledby="scanTitle" aria-describedby="scanHelp"><h2 id="scanTitle">Scan Serial Number</h2><p id="scanHelp">Point the rear camera at the square Data Matrix on the device box. Keep it in focus.</p><video id="scanVideo" autoplay muted playsinline webkit-playsinline></video><p id="scanCameraStatus" role="status" aria-live="polite">Starting camera…</p><button id="scanCancel" type="button">Cancel</button></dialog>
 <script>
 'use strict';
 const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
@@ -502,7 +526,7 @@ function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
 function startTimer(){stopTimer();timer=setInterval(checkSession,60000)}
 function showHome(user){$('loginCard').hidden=true;$('employeePanel').hidden=false;$('headerAccountActions').hidden=false;document.querySelector('main').classList.remove('login-mode');$('portalBrand').textContent='Transaction Tracker';$('welcomeName').textContent=user.brName;for(const [id,key] of Object.entries(fields))$(id).textContent=user[key];entrySessionVerified(user)}
 function clearIdentity(){for(const id of Object.keys(fields))$(id).textContent='';$('welcomeName').textContent=''}
-function showLogin(message,type){closeLog();clearEntrySession();stopTimer();token=null;expiresAt=0;checking=false;signingOut=false;logoutPending=false;clearIdentity();$('employeePanel').hidden=true;$('loginCard').hidden=false;$('headerAccountActions').hidden=true;document.querySelector('main').classList.add('login-mode');$('portalBrand').textContent='Sales Tracker';form.reset();concealPassword();setBusy(false);change.disabled=false;signOut.disabled=false;signOut.textContent='Sign out';loadRemembered();notice(message,type)}
+function showLogin(message,type){closeDashboard();closeLog();clearEntrySession();stopTimer();token=null;expiresAt=0;checking=false;signingOut=false;logoutPending=false;clearIdentity();$('employeePanel').hidden=true;$('loginCard').hidden=false;$('headerAccountActions').hidden=true;document.querySelector('main').classList.add('login-mode');$('portalBrand').textContent='Sales Tracker';form.reset();concealPassword();setBusy(false);change.disabled=false;signOut.disabled=false;signOut.textContent='Sign out';loadRemembered();notice(message,type)}
 form.addEventListener('submit',event=>event.preventDefault());
 signIn.addEventListener('click',async event=>{
  if(!event.isTrusted||busy||token||!form.reportValidity())return;
@@ -535,7 +559,7 @@ async function checkSession(){
   if(result.code==='TEMPORARY_UNAVAILABLE')throw Error('Temporary unavailable.');
   if(!validSession(result)){showLogin('Your session has ended. Please sign in again.','error');return;}
   expiresAt=result.expiresAt;const wasHidden=$('employeePanel').hidden;showHome(result.user);if(wasHidden)notice('Session verified.','success');
- }catch(e){if(token===current&&!signingOut){closeLog();entrySessionUnavailable();clearIdentity();$('employeePanel').hidden=true;notice('Unable to verify your session. Reconnecting…','error')}}finally{if(token===current)checking=false}
+ }catch(e){if(token===current&&!signingOut){closeDashboard();closeLog();entrySessionUnavailable();clearIdentity();$('employeePanel').hidden=true;notice('Unable to verify your session. Reconnecting…','error')}}finally{if(token===current)checking=false}
 }
 forgot.addEventListener('click',async event=>{
  if(!event.isTrusted||token||busy)return;
@@ -551,7 +575,7 @@ change.addEventListener('click',async event=>{
 signOut.addEventListener('click',async event=>{
  if(!event.isTrusted||signingOut)return;
  if(!token){showLogin();return}
- const current=token;closeLog();entryClose();signingOut=true;logoutPending=true;stopTimer();signOut.disabled=true;change.disabled=true;signOut.textContent='Signing out…';
+ const current=token;closeDashboard();closeLog();entryClose();signingOut=true;logoutPending=true;stopTimer();signOut.disabled=true;change.disabled=true;signOut.textContent='Signing out…';
  try{const result=await call('logout',[current]);if(!result.success)throw Error('Logout failed.');showLogin('You have been signed out.','success')
   // Verify a revoked token as a test-only action; never retain it in browser storage.
   if(testMode){try{const revoked=await call('session',[current]);$('diagnosticResult').textContent+='\n'+(revoked.success===false&&revoked.code==='AUTH_REQUIRED'?'PASS — Revoked session rejected':'FAIL — Revocation check')}catch(e){$('diagnosticResult').textContent+='\nFAIL — Revocation check'}}
@@ -1492,6 +1516,109 @@ $('logRefresh').addEventListener('click',()=>loadLog(0));
 $('logPrevious').addEventListener('click',()=>loadLog(Math.max(0,logOffset-logPageSize)));
 $('logNext').addEventListener('click',()=>{if(logNext!==null)loadLog(logNext);});
 window.addEventListener('offline',()=>{if(!logPage.hidden)closeLog();});
+
+
+/* Stage 8 read-only dashboard. Only in-memory, authenticated aggregates. */
+const dashPage=$('dashboard'), dashResults=$('dashResults'), dashStatus=$('dashStatus');
+const dashTypes=['LAS (Starter Kit)','LAS (Starter Kit + MGM)','LAS (Link Device)','LAU (Starter Kit)','LAU (Link Device)'];
+let dashGeneration=0,dashData=null,dashBusy=false;
+function dashToday(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const part=k=>parts.find(p=>p.type===k).value;return part('year')+'-'+part('month')+'-'+part('day');
+}
+function dashValidDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v;}
+function dashDisplay(){
+ const from=$('dashFrom').value,to=$('dashTo').value,month=$('dashMonth').value;
+ $('dashFromDisplay').textContent=from?from.split('-').reverse().join('/'):'DD/MM/YYYY';
+ $('dashToDisplay').textContent=to?to.split('-').reverse().join('/'):'DD/MM/YYYY';
+ $('dashMonthDisplay').textContent=month?new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z')):'Custom period';
+}
+function dashClearData(){
+ dashData=null;dashResults.hidden=true;
+ for(const id of ['dashOverall','dashMgm','dashPOS','dashSiteMetrics','dashSiteMgm'])$(id).replaceChildren();
+ $('dashPeriod').textContent='';$('dashPOSNote').textContent='';
+}
+function closeDashboard(){
+ const open=!dashPage.hidden;dashGeneration++;dashBusy=false;dashPage.hidden=true;dashClearData();
+ dashStatus.textContent='';$('dashTitle').textContent='';$('dashApply').disabled=false;
+ for(const id of ['dashMonth','dashFrom','dashTo','dashMonthDisplay','dashFromDisplay','dashToDisplay']){const e=$(id);if(e.tagName==='INPUT')e.value='';else e.textContent='';}
+ if(open)$('employeeHome').hidden=false;
+}
+function dashSetMonth(month){
+ if(!/^\d{4}-\d{2}$/.test(month)||!dashValidDate(month+'-01')||month>dashToday().slice(0,7))return false;
+ const d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);d.setUTCDate(0);
+ const end=d.toISOString().slice(0,10);$('dashFrom').value=month+'-01';$('dashTo').value=end>dashToday()?dashToday():end;
+ $('dashMonth').value=month;dashDisplay();return true;
+}
+function dashInvalidate(){
+ dashGeneration++;dashBusy=false;dashClearData();$('dashApply').disabled=false;dashStatus.textContent='Select Apply to view this period.';dashDisplay();
+}
+function dashMetricValid(p){
+ const n=x=>Number.isSafeInteger(x)&&x>=0;
+ if(!p||!p.salesBreakdown||!p.guidedTrialBreakdown||!dashTypes.every(k=>n(p.salesBreakdown[k]))||!['LAS','LAU'].every(k=>n(p.guidedTrialBreakdown[k])))return false;
+ const b=p.salesBreakdown,l=dashTypes.slice(0,3).reduce((a,k)=>a+b[k],0),u=dashTypes.slice(3).reduce((a,k)=>a+b[k],0);
+ return [p.lasSales,p.lauSales,p.totalSales,p.guidedTrials].every(n)&&p.lasSales===l&&p.lauSales===u&&p.totalSales===l+u&&p.guidedTrials===p.guidedTrialBreakdown.LAS+p.guidedTrialBreakdown.LAU;
+}
+function dashResponseValid(r){
+ if(!r||r.ok!==true||!dashMetricValid(r.performance)||!Array.isArray(r.byPos))return false;
+ const seen=new Set();for(const p of r.byPos){if(!p||typeof p.unicode!=='string'||!p.unicode||typeof p.name!=='string'||!p.name||seen.has(p.unicode)||!dashMetricValid(p.performance))return false;seen.add(p.unicode);}
+ return [...dashTypes].every(k=>r.byPos.reduce((a,p)=>a+p.performance.salesBreakdown[k],0)===r.performance.salesBreakdown[k])&&['LAS','LAU'].every(k=>r.byPos.reduce((a,p)=>a+p.performance.guidedTrialBreakdown[k],0)===r.performance.guidedTrialBreakdown[k]);
+}
+function dashEl(tag,text,cl){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cl)e.className=cl;return e;}
+function dashRenderMetrics(root,p){
+ root.replaceChildren();const b=p.salesBreakdown,g=p.guidedTrialBreakdown;
+ const cards=[['LAS Sales',p.lasSales,[['Starter Kit',b[dashTypes[0]]],['Starter Kit + MGM',b[dashTypes[1]]],['Link Device',b[dashTypes[2]]]]],['LAU Sales',p.lauSales,[['Starter Kit',b[dashTypes[3]]],['Link Device',b[dashTypes[4]]]]],['Guided Trials',p.guidedTrials,[['LAS',g.LAS],['LAU',g.LAU]]]];
+ for(const [name,total,lines] of cards){const c=dashEl('article',undefined,'metric');c.append(dashEl('h3',name),dashEl('strong',total));for(const [label,n] of lines){const line=dashEl('div',undefined,'metricline');line.append(dashEl('span',label),dashEl('b',n));c.append(line);}root.append(c);}
+}
+function dashRenderMgm(root,p){
+ root.replaceChildren();const b=p.salesBreakdown,mgm=b[dashTypes[1]];
+ for(const [label,denom] of [['MGM share of all LAS sales',p.lasSales],['MGM share of LAS starter kits',b[dashTypes[0]]+mgm]]){
+  const ratio=dashEl('div',undefined,'mgm-ratio'),pct=denom?100*mgm/denom:null;
+  ratio.append(dashEl('span',label),dashEl('b',pct===null?'—':pct.toFixed(1)+'%'));
+  if(pct!==null){const bar=dashEl('div',undefined,'mgm-track'),fill=dashEl('div',undefined,'mgm-fill');bar.setAttribute('role','img');bar.setAttribute('aria-label',pct.toFixed(1)+' percent');fill.style.width=pct+'%';bar.append(fill);ratio.append(bar);}
+  ratio.append(dashEl('small',mgm+' / '+denom+(denom?'':' · No qualifying sales')));root.append(ratio);
+ }
+}
+function dashSelectPOS(){
+ const raw=$('dashPOS').value,p=dashData?.byPos.find(x=>x.unicode===raw);
+ $('dashSiteMetrics').replaceChildren();$('dashSiteMgm').replaceChildren();
+ $('dashPOSNote').textContent=p?'':'No POS activity in this period.';
+ if(p){dashRenderMetrics($('dashSiteMetrics'),p.performance);dashRenderMgm($('dashSiteMgm'),p.performance);}
+}
+function dashRender(r,start,end){
+ dashData=r;dashResults.hidden=false;const a=start.slice(0,7),b=end.slice(0,7);
+ const month=a===b?new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(a+'-01T00:00:00Z'))+' · ':'';
+ $('dashPeriod').textContent=month+start.split('-').reverse().join('/')+' – '+end.split('-').reverse().join('/');
+ dashRenderMetrics($('dashOverall'),r.performance);dashRenderMgm($('dashMgm'),r.performance);
+ const pos=$('dashPOS');pos.replaceChildren();const ordered=r.byPos.slice().sort((a,b)=>a.name.localeCompare(b.name)||a.unicode.localeCompare(b.unicode));
+ for(const p of ordered){const o=dashEl('option',p.name+' · '+p.unicode);o.value=p.unicode;pos.append(o);}
+ pos.disabled=!ordered.length; if(ordered.length)pos.value=ordered[0].unicode;dashSelectPOS();
+ dashStatus.textContent=ordered.length?'':'No transactions in this period.';
+}
+async function loadDashboard(){
+ if(!token||signingOut||logoutPending||dashPage.hidden||employeePanel.hidden||dashBusy)return;
+ dashClearData();const start=$('dashFrom').value,end=$('dashTo').value;
+ if(!dashValidDate(start)||!dashValidDate(end)||start>end||end>dashToday()){dashStatus.textContent='Choose a valid date range ending no later than today.';return;}
+ if(!navigator.onLine){dashStatus.textContent='Connection unavailable. Reconnect and select Apply.';return;}
+ const current=token,generation=++dashGeneration;dashBusy=true;$('dashApply').disabled=true;dashStatus.textContent='Loading performance…';
+ const valid=()=>generation===dashGeneration&&current===token&&!dashPage.hidden&&!employeePanel.hidden&&!signingOut;
+ try{const r=await call('performance',[current,{startDate:start,endDate:end}]);if(!valid())return;
+  if(r.code==='AUTH_REQUIRED'){showLogin('Your session has ended. Please sign in again.','error');return;}
+  if(!dashResponseValid(r))throw Error('Incomplete performance response');dashRender(r,start,end);
+ }catch(e){if(valid()){dashClearData();dashStatus.textContent='Unable to load performance. Please select Apply to retry.';}}
+ finally{if(valid()){dashBusy=false;$('dashApply').disabled=false;}}
+}
+$('dashboardButton').addEventListener('click',()=>{
+ if(!token||signingOut||logoutPending||employeePanel.hidden||!$('entry').hidden||!logPage.hidden)return;
+ $('employeeHome').hidden=true;dashPage.hidden=false;notice('');$('dashTitle').textContent=$('welcomeName').textContent+' Performance';
+ const today=dashToday();$('dashMonth').max=today.slice(0,7);$('dashFrom').max=today;$('dashTo').max=today;dashSetMonth(today.slice(0,7));window.scrollTo(0,0);loadDashboard();
+});
+$('dashMonth').addEventListener('change',()=>{if(dashSetMonth($('dashMonth').value))dashInvalidate();else{$('dashMonth').value='';dashInvalidate();}});
+for(const id of ['dashFrom','dashTo'])$(id).addEventListener('change',()=>{$('dashMonth').value='';dashInvalidate();});
+$('dashApply').addEventListener('click',loadDashboard);
+$('dashPOS').addEventListener('change',dashSelectPOS);
+$('dashHome').addEventListener('click',()=>{closeDashboard();window.scrollTo(0,0);});
+window.addEventListener('offline',()=>{if(!dashPage.hidden)closeDashboard();});
 
 showLogin();
 // Explicit TEST experiment only: one credential-free, non-blocking ping per page load.
