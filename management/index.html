@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IxxawkeCaEqteImNHts7vLIvNgs+Ts6T+zsNT2Hcoj4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YnRiEktW2Oi4GghPriiZ2ChG60Wdd0rQfHMuj0BFkYI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <title>Performance Dashboard - NE</title>
@@ -48,6 +48,7 @@ body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body
 #workspace .report-table{width:100%;border-collapse:collapse;font-size:13px}#workspace .report-table th,#workspace .report-table td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #workspace .report-table td:not(:first-child),#workspace .report-table th:not(:first-child){text-align:right}
 #workspace .report-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}#workspace .report-legend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--series);margin-right:6px;border-radius:2px}
+ .remember{display:flex;align-items:center;gap:9px;margin:15px 0 4px;font-size:14px;font-weight:500}.remember input{width:18px;height:18px;accent-color:var(--button);margin:0}.remember-note{font-size:12px;color:var(--muted);margin:5px 0 0}.forgot{display:block;width:100%;background:transparent;border:0;color:var(--accent);padding:12px 0 0;text-align:center}.account-status{color:var(--muted);font-size:13px;overflow-wrap:anywhere;max-width:320px}.account-status:empty{display:none}
 </style>
 </head>
 <body>
@@ -60,7 +61,10 @@ body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body
 <form id="loginForm" autocomplete="off">
 <label for="email">Email</label><input id="email" type="email" autocomplete="username" maxlength="254" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" maxlength="256" required>
+<label class="remember" for="rememberMe"><input type="checkbox" id="rememberMe" checked>Remember me</label>
+<p class="remember-note">Remember your email on this device. You still need to sign in manually.</p>
 <button class="primary" id="signin" type="submit">Sign in</button>
+<button class="forgot" id="forgotPassword" type="button">Forgot password?</button>
 <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
 </form>
 <p class="note">Authorized accounts only · TEST environment</p>
@@ -68,7 +72,7 @@ body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body
 
 </main>
 <footer>North East · Hail &amp; Qassim</footer>
-<div id="workspace" hidden><header><div><b>Performance Dashboard - NE</b><div class="tag">North East · Hail &amp; Qassim</div><div id="workspaceIdentity" class="workspace-identity"></div></div><div class="workspace-actions"><button id="workspaceTheme" aria-label="Switch theme">Light mode</button><button id="workspaceLogout">Sign out</button></div></header><main><section id="home"><div class="tag">PERFORMANCE WORKSPACE</div><h1>Performance Dashboard - NE</h1><p id="month"></p><div class="grid"><button class="tile" data-page="team"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="8" r="5"/><circle cx="5" cy="11" r="4"/><circle cx="27" cy="11" r="4"/><path d="M7 28v-6a9 9 0 0 1 18 0v6zM0 26v-6a6 6 0 0 1 9-5 12 12 0 0 0-4 11zM32 26h-5a12 12 0 0 0-4-11 6 6 0 0 1 9 5z"/></svg></span><strong>Team Performance</strong><small>Review overall team results →</small></button><button class="tile" data-page="employee"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="9" r="7"/><path d="M3 30v-4a13 13 0 0 1 26 0v4z"/></svg></span><strong>Employee Performance</strong><small>Review individual results →</small></button><button class="tile" data-page="analytics"><span>▥</span><strong>Performance Analytics</strong><small>Compare and explore trends →</small></button></div></section><section id="detail" hidden><button class="back" id="back"><span>←</span> Home</button><h1 id="heading"></h1><p id="period"></p><div class="panel filters"><label>Region<select id="region"><option value="all">All Regions</option><option value="Hail">Hail</option><option value="Qassim">Qassim</option></select></label><label>Date Range<select id="range"><option value="month">This Month</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week">This Week</option><option value="custom">Custom Range</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><label id="employeeLabel">Employee<select id="employee" disabled><option value="">All Employees</option></select></label><fieldset><legend>POS</legend><label><input type="checkbox" id="siteAll" checked disabled> All POS</label><div id="sites" class="compare-options"></div></fieldset></div><button id="applyFilters" type="button" disabled>Apply</button><p id="notice" role="status" aria-live="polite"></p><div id="metrics" class="metric-grid">
+<div id="workspace" hidden><header><div><b>Performance Dashboard - NE</b><div class="tag">North East · Hail &amp; Qassim</div><div id="workspaceIdentity" class="workspace-identity"></div></div><div class="workspace-actions"><button id="workspaceTheme" aria-label="Switch theme">Light mode</button><button id="workspaceChangePassword">Change Password</button><button id="workspaceLogout">Sign out</button><div id="accountStatus" class="account-status" role="status" aria-live="polite"></div></div></header><main><section id="home"><div class="tag">PERFORMANCE WORKSPACE</div><h1>Performance Dashboard - NE</h1><p id="month"></p><div class="grid"><button class="tile" data-page="team"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="8" r="5"/><circle cx="5" cy="11" r="4"/><circle cx="27" cy="11" r="4"/><path d="M7 28v-6a9 9 0 0 1 18 0v6zM0 26v-6a6 6 0 0 1 9-5 12 12 0 0 0-4 11zM32 26h-5a12 12 0 0 0-4-11 6 6 0 0 1 9 5z"/></svg></span><strong>Team Performance</strong><small>Review overall team results →</small></button><button class="tile" data-page="employee"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="9" r="7"/><path d="M3 30v-4a13 13 0 0 1 26 0v4z"/></svg></span><strong>Employee Performance</strong><small>Review individual results →</small></button><button class="tile" data-page="analytics"><span>▥</span><strong>Performance Analytics</strong><small>Compare and explore trends →</small></button></div></section><section id="detail" hidden><button class="back" id="back"><span>←</span> Home</button><h1 id="heading"></h1><p id="period"></p><div class="panel filters"><label>Region<select id="region"><option value="all">All Regions</option><option value="Hail">Hail</option><option value="Qassim">Qassim</option></select></label><label>Date Range<select id="range"><option value="month">This Month</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week">This Week</option><option value="custom">Custom Range</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><label id="employeeLabel">Employee<select id="employee" disabled><option value="">All Employees</option></select></label><fieldset><legend>POS</legend><label><input type="checkbox" id="siteAll" checked disabled> All POS</label><div id="sites" class="compare-options"></div></fieldset></div><button id="applyFilters" type="button" disabled>Apply</button><p id="notice" role="status" aria-live="polite"></p><div id="metrics" class="metric-grid">
 <div class="panel metric"><h3>Total Sales</h3><strong>—</strong></div>
 <div class="panel metric"><h3>Guided Trials</h3><strong>—</strong><div class="line">LAS Guided Trials<span>—</span></div><div class="line">LAU Guided Trials<span>—</span></div></div>
 <div class="panel metric"><h3>LAS Sales</h3><strong>—</strong><div class="line">LAS (Starter Kit)<span>—</span></div><div class="line">LAS (Starter Kit + MGM)<span>—</span></div><div class="line">LAS (Link Device)<span>—</span></div></div>
@@ -78,6 +82,7 @@ body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body
 'use strict';
 const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
 const $=id=>document.getElementById(id);
+const rememberKey="NE_management_remember_email_v1";
 let token=null,expiresAt=0,busy=false,checkTimer=null,reportPage='',directory=null,requestGen=0,reportData=null;
 async function rpc(action,args){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
@@ -92,10 +97,14 @@ async function rpc(action,args){
 function validUser(u){
   return u&&typeof u.email==='string'&&['ADMIN','VIEWER'].includes(u.role)&&Array.isArray(u.regions)&&u.regions.join(',')==='Hail,Qassim';
 }
+function rememberedEmail(){try{return localStorage.getItem(rememberKey)||'';}catch(e){return '';}}
+function persistEmail(email){try{if($('rememberMe').checked&&email)localStorage.setItem(rememberKey,email);else localStorage.removeItem(rememberKey);}catch(e){}}
+$('email').value=rememberedEmail();
+$('rememberMe').addEventListener('change',()=>{if(!$('rememberMe').checked)persistEmail('');});
 function signedOut(message=''){
   token=null;expiresAt=0;directory=null;requestGen++;clearReport();clearInterval(checkTimer);checkTimer=null;
   $('workspace').hidden=true;delete document.body.dataset.authenticated;$('loginPanel').hidden=false;
-  $('workspaceIdentity').textContent='';$('notice').textContent=''; resetWorkspace();
+  $('workspaceIdentity').textContent='';$('accountStatus').textContent='';$('notice').textContent=''; resetWorkspace();
   $('password').value='';$('loginStatus').textContent=message;
 }
 function showSession(r){
@@ -104,16 +113,34 @@ function showSession(r){
   $('loginPanel').hidden=true;$('workspace').hidden=false;document.body.dataset.authenticated='true';
 }
 $('loginForm').addEventListener('submit',async event=>{
-  event.preventDefault();if(busy)return;busy=true;$('signin').disabled=true;$('signin').textContent='Signing in…';$('loginStatus').textContent='';
+  event.preventDefault();if(busy)return;busy=true;$('signin').disabled=$('forgotPassword').disabled=true;$('signin').textContent='Signing in…';$('loginStatus').textContent='';
   const email=$('email').value.trim(),password=$('password').value;$('password').value='';
   try{
     const r=await rpc('login',[email,password]);
     if(!r.success){$('loginStatus').textContent='Unable to sign in. Check your email and password or try again later.';return;}
     if(!validUser(r.user)||!(/^[a-f0-9]{64}$/).test(r.sessionToken)||!Number.isFinite(r.expiresAt)||r.expiresAt<=Date.now())throw Error('Invalid session');
-    token=r.sessionToken;expiresAt=r.expiresAt;showSession(r);
+    persistEmail(r.user.email);token=r.sessionToken;expiresAt=r.expiresAt;showSession(r);
     checkTimer=setInterval(checkSession,60000);
   }catch(e){signedOut('Connection unavailable. Please try again.');}
-  finally{busy=false;$('signin').disabled=false;$('signin').textContent='Sign in';}
+  finally{busy=false;$('signin').disabled=$('forgotPassword').disabled=false;$('signin').textContent='Sign in';}
+});
+$('forgotPassword').addEventListener('click',async()=>{
+  if(busy)return;
+  const email=$('email').value.trim();
+  if(!email||!$('email').checkValidity()){$('loginStatus').textContent='Enter your registered email first.';$('email').focus();return;}
+  busy=true;$('signin').disabled=$('forgotPassword').disabled=true;$('loginStatus').textContent='Requesting password reset…';
+  try {const r=await rpc('forgotPassword',[email]);$('loginStatus').textContent=r.ok?'If an eligible account matches, a password reset link will be sent to its registered email. Check your inbox and spam folder.':'Unable to request the link. Try again later.';}
+  catch(e){$('loginStatus').textContent='Connection unavailable. Please try again.';}
+  finally{busy=false;$('signin').disabled=$('forgotPassword').disabled=false;}
+});
+$('workspaceChangePassword').addEventListener('click',async()=>{
+  if(busy||!token)return;
+  if(!window.confirm('Send a password reset link to your registered email? Your password will not change until you follow the link.'))return;
+  const current=token;
+  $('workspaceChangePassword').disabled=true;$('accountStatus').textContent='Requesting password reset…';
+  try{const r=await rpc('changePassword',[current]);if(token===current)$('accountStatus').textContent=r.ok?'Password reset link sent. Check your registered email and spam folder.':'Unable to send the link. Please try again later.';}
+  catch(e){if(token===current)$('accountStatus').textContent='Connection unavailable. Please try again.';}
+  finally{$('workspaceChangePassword').disabled=false;}
 });
 async function checkSession(){
   if(!token||busy)return;
@@ -288,7 +315,7 @@ $('applyFilters').addEventListener('click',loadReport);
 $('compareAll').addEventListener('change',()=>{$('compareEmployees').querySelectorAll('input').forEach(x=>x.checked=$('compareAll').checked);renderComparison();});
 $('compareEmployees').addEventListener('change',()=>{$('compareAll').checked=[...$('compareEmployees').querySelectorAll('input')].every(x=>x.checked);renderComparison();});
 
-// Deliberately no localStorage/sessionStorage, no password reset or account selector.
+// Only optional remembered email is persisted; no password, session token or auto-login.
 // A fresh load requires manual sign-in.
 </script>
 </body>
