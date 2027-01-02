@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EvP1MyGsPkocKXZv2F99yEkdSqGGw/QBHiOr4zPuPsU='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IxxawkeCaEqteImNHts7vLIvNgs+Ts6T+zsNT2Hcoj4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <title>Performance Dashboard - NE</title>
@@ -42,6 +42,12 @@ body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body
 #workspace .panel input:disabled,#workspace .panel select:disabled{opacity:.75;cursor:not-allowed}
 #workspace .workspace-actions button{white-space:nowrap}
 @media(max-width:650px){#workspace header{align-items:flex-start;flex-wrap:wrap}#workspace .workspace-actions{justify-content:flex-start}#workspace .workspace-actions button{min-height:40px;padding:8px}#workspace .filters{grid-template-columns:repeat(2,minmax(0,1fr))}#workspace .filters fieldset{min-width:0;grid-column:1 / -1}#workspace .metric-grid{grid-template-columns:1fr}}
+#workspace #sites,#workspace #compareEmployees{max-height:200px;overflow:auto}
+#workspace #sites label,#workspace #compareEmployees label{font-weight:400;overflow-wrap:anywhere}
+#workspace .report-chart{overflow-x:auto}#workspace .report-chart svg{min-width:460px}
+#workspace .report-table{width:100%;border-collapse:collapse;font-size:13px}#workspace .report-table th,#workspace .report-table td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#workspace .report-table td:not(:first-child),#workspace .report-table th:not(:first-child){text-align:right}
+#workspace .report-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}#workspace .report-legend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--series);margin-right:6px;border-radius:2px}
 </style>
 </head>
 <body>
@@ -62,17 +68,17 @@ body[data-authenticated="true"]>header,body[data-authenticated="true"]>main,body
 
 </main>
 <footer>North East · Hail &amp; Qassim</footer>
-<div id="workspace" hidden><header><div><b>Performance Dashboard - NE</b><div class="tag">North East · Hail &amp; Qassim</div><div id="workspaceIdentity" class="workspace-identity"></div></div><div class="workspace-actions"><button id="workspaceTheme" aria-label="Switch theme">Light mode</button><button id="workspaceLogout">Sign out</button></div></header><main><section id="home"><div class="tag">PERFORMANCE WORKSPACE</div><h1>Performance Dashboard - NE</h1><p id="month"></p><div class="grid"><button class="tile" data-page="team"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="8" r="5"/><circle cx="5" cy="11" r="4"/><circle cx="27" cy="11" r="4"/><path d="M7 28v-6a9 9 0 0 1 18 0v6zM0 26v-6a6 6 0 0 1 9-5 12 12 0 0 0-4 11zM32 26h-5a12 12 0 0 0-4-11 6 6 0 0 1 9 5z"/></svg></span><strong>Team Performance</strong><small>Review overall team results →</small></button><button class="tile" data-page="employee"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="9" r="7"/><path d="M3 30v-4a13 13 0 0 1 26 0v4z"/></svg></span><strong>Employee Performance</strong><small>Review individual results →</small></button><button class="tile" data-page="analytics"><span>▥</span><strong>Performance Analytics</strong><small>Compare and explore trends →</small></button></div></section><section id="detail" hidden><button class="back" id="back"><span>←</span> Home</button><h1 id="heading"></h1><p id="period"></p><div class="panel filters"><label>Region<select id="region"><option value="all">All Regions</option><option value="Hail">Hail</option><option value="Qassim">Qassim</option></select></label><label>Date Range<select id="range"><option value="month">This Month</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week">This Week</option><option value="custom">Custom Range</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><label id="employeeLabel">Employee<select id="employee" disabled><option>Available after data integration</option></select></label><fieldset><legend>POS</legend><div id="sites" class="unavailable">Available after data integration</div></fieldset></div><p id="notice" role="status"></p><div id="metrics" class="metric-grid">
+<div id="workspace" hidden><header><div><b>Performance Dashboard - NE</b><div class="tag">North East · Hail &amp; Qassim</div><div id="workspaceIdentity" class="workspace-identity"></div></div><div class="workspace-actions"><button id="workspaceTheme" aria-label="Switch theme">Light mode</button><button id="workspaceLogout">Sign out</button></div></header><main><section id="home"><div class="tag">PERFORMANCE WORKSPACE</div><h1>Performance Dashboard - NE</h1><p id="month"></p><div class="grid"><button class="tile" data-page="team"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="8" r="5"/><circle cx="5" cy="11" r="4"/><circle cx="27" cy="11" r="4"/><path d="M7 28v-6a9 9 0 0 1 18 0v6zM0 26v-6a6 6 0 0 1 9-5 12 12 0 0 0-4 11zM32 26h-5a12 12 0 0 0-4-11 6 6 0 0 1 9 5z"/></svg></span><strong>Team Performance</strong><small>Review overall team results →</small></button><button class="tile" data-page="employee"><span class="tile-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="9" r="7"/><path d="M3 30v-4a13 13 0 0 1 26 0v4z"/></svg></span><strong>Employee Performance</strong><small>Review individual results →</small></button><button class="tile" data-page="analytics"><span>▥</span><strong>Performance Analytics</strong><small>Compare and explore trends →</small></button></div></section><section id="detail" hidden><button class="back" id="back"><span>←</span> Home</button><h1 id="heading"></h1><p id="period"></p><div class="panel filters"><label>Region<select id="region"><option value="all">All Regions</option><option value="Hail">Hail</option><option value="Qassim">Qassim</option></select></label><label>Date Range<select id="range"><option value="month">This Month</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="week">This Week</option><option value="custom">Custom Range</option></select></label><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><label id="employeeLabel">Employee<select id="employee" disabled><option value="">All Employees</option></select></label><fieldset><legend>POS</legend><label><input type="checkbox" id="siteAll" checked disabled> All POS</label><div id="sites" class="compare-options"></div></fieldset></div><button id="applyFilters" type="button" disabled>Apply</button><p id="notice" role="status" aria-live="polite"></p><div id="metrics" class="metric-grid">
 <div class="panel metric"><h3>Total Sales</h3><strong>—</strong></div>
 <div class="panel metric"><h3>Guided Trials</h3><strong>—</strong><div class="line">LAS Guided Trials<span>—</span></div><div class="line">LAU Guided Trials<span>—</span></div></div>
 <div class="panel metric"><h3>LAS Sales</h3><strong>—</strong><div class="line">LAS (Starter Kit)<span>—</span></div><div class="line">LAS (Starter Kit + MGM)<span>—</span></div><div class="line">LAS (Link Device)<span>—</span></div></div>
 <div class="panel metric"><h3>LAU Sales</h3><strong>—</strong><div class="line">LAU (Starter Kit)<span>—</span></div><div class="line">LAU (Link Device)<span>—</span></div></div>
-</div><div id="mgm" class="panel"><h2>MGM Analysis</h2><div class="line">MGM / All LAS Sales<span>—</span></div><div class="line">MGM / LAS Starter Kits<span>—</span></div></div><div id="charts" hidden><div class="panel"><h2>Employee Comparison</h2><fieldset><legend>Select Employees</legend><label><input id="compareAll" type="checkbox" disabled> Select All</label><div id="compareEmployees" class="unavailable">Available after data integration</div></fieldset><p id="compareNotice" role="status"></p><div class="legend"></div><div id="bars" class="unavailable">Performance data not connected.</div></div><div class="panel"><h2>Daily Performance</h2><div class="legend"></div><div id="trend" class="unavailable">Performance data not connected.</div></div></div></section><p class="note">TEST · Performance data integration pending. No sample or live figures are displayed.</p></main></div>
+</div><div id="mgm" class="panel"><h2>MGM Analysis</h2><div id="mgmChart"></div><div class="line">MGM / All LAS Sales<span>—</span></div><div class="line">MGM / LAS Starter Kits<span>—</span></div></div><div id="byPosPanel" class="panel"><h2>Performance by POS</h2><div id="posReport"></div></div><div id="charts" hidden><div class="panel"><h2>Employee Comparison</h2><fieldset><legend>Select Employees</legend><label><input id="compareAll" type="checkbox" disabled> Select All</label><div id="compareEmployees" class="compare-options"></div></fieldset><p id="compareNotice" role="status"></p><div class="legend"></div><div id="bars"></div></div><div class="panel"><h2>Daily Performance</h2><div class="legend"></div><div id="trend"></div></div></div></section><p class="note">TEST · Read-only performance · Active regions only.</p></main></div>
 <script>
 'use strict';
 const endpoint='https://script.google.com/macros/s/AKfycbyo0UwOMZOF1AApgn9qCy9VVCisDntx6EptytoRIQ7jlDi8RzjPl32rIU3leHjh6GI/exec';
 const $=id=>document.getElementById(id);
-let token=null,expiresAt=0,busy=false,checkTimer=null;
+let token=null,expiresAt=0,busy=false,checkTimer=null,reportPage='',directory=null,requestGen=0,reportData=null;
 async function rpc(action,args){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
   try{
@@ -87,14 +93,14 @@ function validUser(u){
   return u&&typeof u.email==='string'&&['ADMIN','VIEWER'].includes(u.role)&&Array.isArray(u.regions)&&u.regions.join(',')==='Hail,Qassim';
 }
 function signedOut(message=''){
-  token=null;expiresAt=0;clearInterval(checkTimer);checkTimer=null;
+  token=null;expiresAt=0;directory=null;requestGen++;clearReport();clearInterval(checkTimer);checkTimer=null;
   $('workspace').hidden=true;delete document.body.dataset.authenticated;$('loginPanel').hidden=false;
   $('workspaceIdentity').textContent='';$('notice').textContent=''; resetWorkspace();
   $('password').value='';$('loginStatus').textContent=message;
 }
 function showSession(r){
   $('workspaceIdentity').textContent=r.user.email+' · '+(r.user.role==='ADMIN'?'Admin':'Viewer (read-only)');
-  if($('workspace').hidden)resetWorkspace();
+  if($('workspace').hidden){resetWorkspace();loadDirectory();}
   $('loginPanel').hidden=true;$('workspace').hidden=false;document.body.dataset.authenticated='true';
 }
 $('loginForm').addEventListener('submit',async event=>{
@@ -116,12 +122,12 @@ async function checkSession(){
   try{
     const r=await rpc('session',[current]);if(token!==current)return;
     if(r.success&&validUser(r.user)&&Number.isFinite(r.expiresAt)&&r.expiresAt>Date.now()){expiresAt=r.expiresAt;showSession(r);}
-    else if(r.code==='TEMPORARY_UNAVAILABLE')$('notice').textContent='Unable to verify session. Retry shortly.';
+    else if(r.code==='TEMPORARY_UNAVAILABLE'){invalidateReport('Unable to verify session. Retry shortly.');}
     else signedOut('Your session ended. Please sign in again.');
-  }catch(e){if(token===current)$('notice').textContent='Unable to verify session. Retry shortly.';}
+  }catch(e){if(token===current)invalidateReport('Unable to verify session. Retry shortly.');}
 }
 $('workspaceLogout').addEventListener('click',async()=>{
-  if(busy||!token)return;busy=true;$('workspaceLogout').disabled=true;
+  if(busy||!token)return;busy=true;invalidateReport('Signing out…');$('workspaceLogout').disabled=true;
   const current=token;
   try{const r=await rpc('logout',[current]);signedOut(r.success?'':'Signed out locally; server confirmation unavailable.');}
   catch(e){signedOut('Signed out locally; server confirmation unavailable.');}
@@ -139,23 +145,148 @@ function dates(){
  if(!custom){let a=d,b=d;if(range==='month')a=d.slice(0,7)+'-01';if(range==='yesterday')a=b=shiftDate(d,-1);if(range==='week')a=shiftDate(d,-((new Date(d+'T12:00:00Z').getUTCDay()+1)%7));$('from').value=a;$('to').value=b;} 
  updatePeriod();
 }
+function clearReport(){
+ reportData=null;
+ document.querySelectorAll('#metrics strong,#metrics .line span,#mgm .line span').forEach(x=>x.textContent='—');
+ $('bars').replaceChildren();$('trend').replaceChildren();$('mgmChart').replaceChildren();$('posReport').replaceChildren();$('compareNotice').textContent='';
+ $('compareEmployees').replaceChildren();$('compareAll').checked=false;$('compareAll').disabled=true;
+}
+function invalidateReport(message){
+ requestGen++;clearReport();$('notice').textContent=message;
+}
 function updatePeriod(){
- const a=$('from').value,b=$('to').value,valid=a&&b&&a<=b;
+ const a=$('from').value,b=$('to').value,valid=a&&b&&a<=b&&b<=today()&&((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/86400000)<=365;
  $('period').textContent=valid?a+' – '+b:'Select a valid date range';
- $('notice').textContent=valid?'Performance data integration pending. No figures available.':'From date must not be later than To date.';
+ invalidateReport(valid?'Apply filters to refresh performance.':'Choose an inclusive date range of up to 366 days, ending no later than today.');
+ $('applyFilters').disabled=!valid||!directory;
+ return !!valid;
 }
 function resetWorkspace(){
- $('home').hidden=false;$('detail').hidden=true;$('region').value='all';$('range').value='month';dates();
+ reportPage='';$('home').hidden=false;$('detail').hidden=true;$('region').value='all';$('range').value='month';dates();
  $('month').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());
+ $('employee').replaceChildren(new Option('All Employees',''));$('employee').disabled=true;$('sites').replaceChildren();$('siteAll').checked=true;$('siteAll').disabled=true;$('applyFilters').disabled=true;
+}
+function activeScope(){
+ return directory.regions.filter(r=>r.active&&($('region').value==='all'||r.name===$('region').value)).map(r=>r.name);
+}
+function labelFor(r){return r.name+' · '+r.region;}
+function optionBox(parent,r,checked=true){
+ const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.value=r.key;cb.checked=checked;label.append(cb,document.createTextNode(' '+labelFor(r)));parent.append(label);return cb;
+}
+function fillDirectory(){
+ if(!directory)return;
+ const scope=activeScope();
+ const prev=$('employee').value;
+ $('employee').replaceChildren(new Option('All Employees',''));
+ directory.employees.filter(r=>scope.includes(r.region)).forEach(r=>$('employee').add(new Option(labelFor(r),r.key)));
+ if([...$('employee').options].some(o=>o.value===prev))$('employee').value=prev;
+ $('employee').disabled=$('employee').options.length<=1;
+ $('sites').replaceChildren();directory.sites.filter(r=>scope.includes(r.region)).forEach(r=>optionBox($('sites'),r));
+ $('siteAll').checked=true;$('siteAll').disabled=!$('sites').children.length;
+ $('region').querySelectorAll('option').forEach(o=>{
+  if(o.value==='all')return;const r=directory.regions.find(x=>x.name===o.value);
+  o.textContent=o.value+(r?.active?'':' (inactive in TEST)');
+ });
+}
+async function loadDirectory(){
+ const current=token;
+ try{
+  const d=await rpc('performanceDirectory',[current]);if(current!==token||busy&&$('workspace').hidden)return;
+  if(!d.ok){if(d.code==='AUTH_REQUIRED')signedOut('Your session ended. Please sign in again.');else invalidateReport('Could not read reporting directory. Open a performance page to retry.');return;}
+  if(!Array.isArray(d.regions)||!Array.isArray(d.employees)||!Array.isArray(d.sites))throw Error('Invalid directory');
+  directory=d;fillDirectory();if(reportPage)loadReport();
+ }catch(e){if(current===token)invalidateReport('Could not read reporting directory. Open a performance page to retry.');}
+}
+function percent(n){return n===null?'—':Number(n).toFixed(1)+'%';}
+const saleKeys=['LAS (Starter Kit)','LAS (Starter Kit + MGM)','LAS (Link Device)','LAU (Starter Kit)','LAU (Link Device)'];
+function showMetrics(p){
+ const values=[p.totalSales,p.guidedTrials,p.lasSales,p.lauSales];
+ document.querySelectorAll('#metrics strong').forEach((n,i)=>n.textContent=String(values[i]));
+ const parts=[p.guidedTrialBreakdown.LAS,p.guidedTrialBreakdown.LAU,...saleKeys.map(k=>p.salesBreakdown[k])];
+ document.querySelectorAll('#metrics .line span').forEach((n,i)=>n.textContent=String(parts[i]));
+ const ratios=document.querySelectorAll('#mgm .line span');ratios[0].textContent=percent(p.mgmPercent);ratios[1].textContent=percent(p.mgmStarterPercent);renderMgm(p);
+}
+const colors=['#65a8e8','#e18bb6','#9c83e9'],series=['LAS Sales','LAU Sales','Guided Trials'];
+const ns='http://www.w3.org/2000/svg';
+function createSvg(tag,attrs={},text=''){
+ const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text)n.textContent=text;return n;
+}
+function renderMgm(p){
+ const host=$('mgmChart');host.replaceChildren();if(!p.lasSales){host.textContent='No LAS sales in this period.';return;}
+ const vals=saleKeys.slice(0,3).map(k=>p.salesBreakdown[k]),c=2*Math.PI*46;
+ const svg=createSvg('svg',{viewBox:'0 0 150 144',role:'img','aria-label':'LAS sales mix'});svg.style.maxWidth='210px';svg.style.margin='auto';
+ let offset=0;vals.forEach((v,i)=>{if(!v)return;const f=c*v/p.lasSales;svg.append(createSvg('circle',{cx:75,cy:72,r:46,fill:'none',stroke:colors[i],'stroke-width':20,'stroke-dasharray':f+' '+(c-f),'stroke-dashoffset':-offset,transform:'rotate(-90 75 72)'}));offset+=f;});
+ svg.append(createSvg('text',{x:75,y:70,'text-anchor':'middle',fill:'var(--ink)','font-size':18},String(p.lasSales)));svg.append(createSvg('text',{x:75,y:87,'text-anchor':'middle',fill:'var(--muted)','font-size':11},'LAS Sales'));host.append(svg);
+ const legend=document.createElement('div');legend.className='report-legend';saleKeys.slice(0,3).forEach((k,i)=>{const a=document.createElement('span');a.textContent=k+': '+vals[i];a.style.setProperty('--series',colors[i]);legend.append(a);});host.append(legend);
+}
+function renderPos(rows){
+ const host=$('posReport');host.replaceChildren();if(!rows.length){host.textContent='No POS in this scope.';return;}
+ const table=document.createElement('table');table.className='report-table';const head=table.createTHead().insertRow();['POS',...series].forEach(v=>{let c=document.createElement('th');c.textContent=v;head.append(c);});const body=table.createTBody();rows.forEach(r=>{const tr=body.insertRow();[r.name,r.performance.lasSales,r.performance.lauSales,r.performance.guidedTrials].forEach(v=>tr.insertCell().textContent=String(v));});host.append(table);
+}
+function renderChart(place,rows){
+ place.replaceChildren();if(!rows.length){place.textContent='No results for this selection.';return;}
+ const legend=document.createElement('div');legend.className='report-legend';series.forEach((s,i)=>{const a=document.createElement('span');a.textContent=s;a.style.setProperty('--series',colors[i]);legend.append(a);});place.append(legend);
+ const wrap=document.createElement('div');wrap.className='report-chart';
+ const width=Math.max(480,rows.length*90+60),height=245,base=195,max=Math.max(1,...rows.flatMap(r=>[r.performance.lasSales,r.performance.lauSales,r.performance.guidedTrials]));
+ const svg=createSvg('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':series.join(', ')+' by '+(place.id==='bars'?'employee':'date')});svg.style.minWidth=width+'px';
+ for(let j=0;j<=4;j++){const v=max*j/4,y=base-v/max*155;svg.append(createSvg('line',{x1:36,y1:y,x2:width-12,y2:y,stroke:'var(--line)','stroke-width':1}));svg.append(createSvg('text',{x:4,y:y+4,fill:'var(--muted)','font-size':11},String(Math.round(v*10)/10)));}
+ rows.forEach((r,i)=>{
+ const vals=[r.performance.lasSales,r.performance.lauSales,r.performance.guidedTrials],x=53+i*(width-65)/rows.length;
+ vals.forEach((v,j)=>{const h=v/max*155,bar=createSvg('rect',{x:x+j*17,y:base-h,width:14,height:h,fill:colors[j],rx:2});bar.append(createSvg('title',{},r.name+' · '+series[j]+': '+v));svg.append(bar);});
+ const l=r.name.length>17?r.name.slice(0,16)+'…':r.name;svg.append(createSvg('text',{x:x+24,y:base+17,'text-anchor':'middle',fill:'var(--muted)','font-size':10},l));
+ });
+ wrap.append(svg);place.append(wrap);
+ const table=document.createElement('table');table.className='report-table';const th=table.createTHead().insertRow();['Name / date',...series].forEach(v=>{let c=document.createElement('th');c.textContent=v;th.append(c);});
+ const body=table.createTBody();rows.forEach(r=>{const row=body.insertRow();[r.name,r.performance.lasSales,r.performance.lauSales,r.performance.guidedTrials].forEach(v=>row.insertCell().textContent=String(v));});place.append(table);
+}
+function renderComparison(){
+ if(!reportData)return;
+ const selected=new Set([...$('compareEmployees').querySelectorAll('input:checked')].map(x=>x.value));
+ renderChart($('bars'),reportData.byEmployee.filter(r=>selected.has(r.key)));
+}
+function showReport(d){
+ reportData=d;showMetrics(d.performance);renderPos(d.byPos);
+ if(reportPage==='analytics'){
+  const parent=$('compareEmployees');parent.replaceChildren();directory.employees.filter(e=>activeScope().includes(e.region)).forEach(r=>optionBox(parent,r));
+  $('compareAll').checked=true;$('compareAll').disabled=!parent.children.length;renderComparison();renderChart($('trend'),d.byDate);
+ }
+ const excluded=directory.regions.filter(r=>!r.active).map(r=>r.name);
+ $('notice').textContent='Included: '+d.includedRegions.join(' · ')+(excluded.length?' · Inactive in TEST: '+excluded.join(', '):'');
+}
+async function loadReport(){
+ if(!token||busy||!directory||!reportPage)return;
+ if(Date.now()>=expiresAt){signedOut('Your session ended. Please sign in again.');return;}
+ if(!updatePeriod())return;
+ const scope=activeScope();
+ if(!scope.length){invalidateReport('Selected region is inactive in TEST; no figures are available.');return;}
+ const choices=[...$('sites').querySelectorAll('input')],selected=choices.filter(x=>x.checked).map(x=>x.value);
+ if(choices.length&&!selected.length){invalidateReport('Select at least one POS.');return;}
+ const options={region:$('region').value,startDate:$('from').value,endDate:$('to').value,employee:reportPage==='team'?null:$('employee').value||null,sites:selected.length===choices.length?null:selected};
+ if(JSON.stringify({version:3,action:'performance',args:[token,options]}).length>4096){invalidateReport('Select fewer POS or select All POS.');return;}
+ const current=token,gen=++requestGen;$('notice').textContent='Loading performance…';$('applyFilters').disabled=true;
+ try{
+  const d=await rpc('performance',[current,options]);if(current!==token||gen!==requestGen||busy)return;
+  if(!d.ok){if(d.code==='AUTH_REQUIRED')signedOut('Your session ended. Please sign in again.');else {invalidateReport(d.message||'Performance unavailable.');$('applyFilters').disabled=false;}return;}
+  if(!d.performance||!Array.isArray(d.includedRegions)||!Array.isArray(d.byEmployee)||!Array.isArray(d.byDate)||!Array.isArray(d.byPos))throw Error('Invalid result');
+  showReport(d);
+ }catch(e){if(current===token&&gen===requestGen){invalidateReport('Performance unavailable. Apply to retry.');$('applyFilters').disabled=false;}}
+ finally{if(current===token&&gen===requestGen&&reportPage&&!busy)$('applyFilters').disabled=false;}
 }
 document.querySelectorAll('#workspace [data-page]').forEach(b=>b.addEventListener('click',()=>{
  if(!token||Date.now()>=expiresAt){signedOut('Your session ended. Please sign in again.');return;}
- const page=b.dataset.page;if(!pageNames[page])return;
- $('home').hidden=true;$('detail').hidden=false;$('heading').textContent=pageNames[page];
- $('employeeLabel').hidden=page==='team';$('charts').hidden=page!=='analytics';updatePeriod();
+ reportPage=b.dataset.page;if(!pageNames[reportPage])return;
+ $('home').hidden=true;$('detail').hidden=false;$('heading').textContent=pageNames[reportPage];
+ $('employeeLabel').hidden=reportPage==='team';$('charts').hidden=reportPage!=='analytics';updatePeriod();
+ if(directory){fillDirectory();loadReport();}else loadDirectory();
 }));
-$('back').addEventListener('click',()=>{$('home').hidden=false;$('detail').hidden=true;});
-$('range').addEventListener('change',dates);['from','to','region'].forEach(id=>$(id).addEventListener('change',updatePeriod));
+$('back').addEventListener('click',()=>{invalidateReport('');reportPage='';$('home').hidden=false;$('detail').hidden=true;});
+$('range').addEventListener('change',dates);['from','to','employee'].forEach(id=>$(id).addEventListener('change',updatePeriod));
+$('region').addEventListener('change',()=>{fillDirectory();updatePeriod();});
+$('siteAll').addEventListener('change',()=>{$('sites').querySelectorAll('input').forEach(x=>x.checked=$('siteAll').checked);updatePeriod();});
+$('sites').addEventListener('change',()=>{$('siteAll').checked=[...$('sites').querySelectorAll('input')].every(x=>x.checked);updatePeriod();});
+$('applyFilters').addEventListener('click',loadReport);
+$('compareAll').addEventListener('change',()=>{$('compareEmployees').querySelectorAll('input').forEach(x=>x.checked=$('compareAll').checked);renderComparison();});
+$('compareEmployees').addEventListener('change',()=>{$('compareAll').checked=[...$('compareEmployees').querySelectorAll('input')].every(x=>x.checked);renderComparison();});
 
 // Deliberately no localStorage/sessionStorage, no password reset or account selector.
 // A fresh load requires manual sign-in.
